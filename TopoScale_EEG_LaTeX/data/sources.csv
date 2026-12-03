@@ -1,0 +1,4 @@
+数据集,分析子集,公开入口,分析单位,用途
+EEGMMIDB v1.0.0,R04/R08/R12 的 T1 与 T2,https://physionet.org/content/eegmmidb/1.0.0/,提示后 1 至 3 秒的单次想象,内部开发与自监督训练
+OpenBMI,左右手想象离线校准记录与两次会话,https://doi.org/10.5524/100542,与开发队列相同的 2 秒试次,锁定模型后外部推理
+Sleep-EDF Expanded v1.0.0,Sleep Cassette 的 Fpz-Cz 和 Pz-Oz,https://physionet.org/content/sleep-edfx/1.0.0/,与人工分期对齐的 30 秒窗,低密度睡眠任务与自监督训练

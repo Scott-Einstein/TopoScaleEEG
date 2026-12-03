@@ -1,0 +1,37 @@
+% !TeX program = xelatex
+\documentclass[UTF8,a4paper,11pt,fontset=fandol]{ctexart}
+\usepackage[left=24mm,right=24mm,top=23mm,bottom=24mm,headheight=16pt]{geometry}
+\usepackage{amsmath,amssymb,booktabs,tabularx,array,xcolor,tikz,fancyhdr,hyperref}
+\usetikzlibrary{arrows.meta}
+\definecolor{ink}{HTML}{163B45}
+\definecolor{teal}{HTML}{11726C}
+\definecolor{tint}{HTML}{EAF3F1}
+\definecolor{muted}{HTML}{51666C}
+\hypersetup{colorlinks=true,linkcolor=teal,citecolor=teal,urlcolor=teal,pdftitle={异构导联下脑电时频表征的跨被试迁移研究},pdfauthor={温云翔、齐奥、金张予、吴思锐、黄琳雅}}
+\ctexset{section={format=\Large\bfseries\color{ink},beforeskip=10pt,afterskip=6pt},subsection={format=\large\bfseries\color{ink},beforeskip=8pt,afterskip=2pt}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{muted}TopoScale-EEG}
+\fancyhead[R]{\small\color{muted}人脑智能与机器智能}
+\fancyfoot[R]{\small\color{muted}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\renewcommand{\arraystretch}{1.32}
+\setlength{\parskip}{3pt}\setlength{\emergencystretch}{2em}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\newcommand{\lead}[1]{\par\noindent\textbf{\color{ink}#1}\quad}
+\newcommand{\sidA}{\underline{\hspace{17mm}}}
+\newcommand{\sidB}{\underline{\hspace{17mm}}}
+\begin{document}
+\noindent{\large\bfseries\color{teal}TopoScale-EEG}\par
+\vspace{2mm}
+\noindent{\fontsize{23}{32}\selectfont\bfseries\color{ink}异构导联下脑电时频表征的\\跨被试迁移研究}\par
+\vspace{2mm}
+\noindent{\large 温云翔（12648019）\qquad 齐奥（12640027）\qquad 金张予（12632693）\qquad 吴思锐（12643019）\qquad 黄琳雅（12632700）}\par
+\vspace{3mm}
+\noindent{\color{teal}\rule{\linewidth}{1pt}}
+\input{sections/motivation}
+\clearpage\input{sections/data}
+\clearpage\input{sections/method}
+\clearpage\input{sections/experiments}
+\clearpage\input{sections/interpretation}
+\clearpage\input{references}
+\end{document}

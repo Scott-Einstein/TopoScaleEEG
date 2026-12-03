@@ -1,0 +1,14 @@
+\begin{tikzpicture}[x=1cm,y=1cm,
+b/.style={draw=teal!65,fill=tint,rounded corners=2pt,align=center,text width=3.9cm,minimum height=10mm,font=\small,inner sep=3pt},
+c/.style={b,fill=white,draw=ink!55},a/.style={-{Latex[length=2mm]},draw=ink!80,thick}]
+\node[b] (d) at (0,0) {EEGMMIDB 与睡眠队列\\仅开发集训练被试};
+\node[b] (m) at (5,0) {原始信号遮挡\\0.5 秒与 1 秒分词};
+\node[b] (p) at (10,0) {轴向时空编码器\\遮挡波形与谱重建};
+\node[c] (s) at (0,-1.75) {睡眠专用读出头\\五阶段分期};
+\node[c] (i) at (5,-1.75) {运动想象读出头\\左右手意图};
+\node[c] (f) at (10,-1.75) {复制预训练骨干\\按任务独立适配};
+\node[c] (o) at (5,-3.05) {OpenBMI 外部队列\\同标签、无目标域适配};
+\draw[a] (d)--(m);\draw[a] (m)--(p);\draw[a] (p)--(f);
+\draw[a] (f)--(i);\draw[a] (f.north) -- ++(0,.28) -| (s.north);
+\draw[a,dashed] (i)--(o);
+\end{tikzpicture}

@@ -1,0 +1,2 @@
+record,subject,night,duration_h,analysis_h,channels,missing_channels,eeg_missing,std_uv_fpz_cz,std_uv_pz_oz,ptp_uv_fpz_cz,ptp_uv_pz_oz,flat_ratio,line50_ratio,coverage,n_windows,W,N1,N2,N3,REM,status
+SC00-1E,0,1,22.08,7.01,EEG Fpz-Cz|EEG Pz-Oz|EOG horizontal|Resp oro-nasal|EMG submental|Temp rectal|Event marker,-,-,25.91,11.43,363,367,0.000,0.160,1.000,841,188,58,250,220,125,ok

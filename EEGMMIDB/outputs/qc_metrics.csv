@@ -1,0 +1,4 @@
+record,subject,run,duration_s,sfreq,n_channels,n_trials,std_uv_mean,std_uv_min_ch,ptp_uv_max,ptp_uv_max_ch,flat_ratio,line60_ratio,status
+S001R04,1,4,125,160,64,15,42.7,T10,879,Fp1,0.000,0.272,ok
+S001R08,1,8,125,160,64,15,40.2,T10,1080,Fp1,0.000,0.374,ok
+S001R12,1,12,125,160,64,15,42.3,T10,915,AF7,0.000,0.358,ok

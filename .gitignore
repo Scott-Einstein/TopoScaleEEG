@@ -45,3 +45,5 @@ EEGMMIDB/eegmmidb-1.0.0/
 EEGMMIDB/*.zip
 .workbuddy-ai/
 draft/
+
+data/

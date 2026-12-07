@@ -53,7 +53,7 @@ EEG 数据的事件通过注释通道编码，共三种标记：**T0（静息）
 
 **目标**：从 [PhysioNet](https://www.physionet.org/content/eegmmidb/1.0.0/) 下载 eegmmidb 1.0.0 全量数据，解压后在本地得到 `eegmmidb-1.0.0/files/`（约 3.4 GB），第 4 节的代码即可直接读取。
 
-> 也可以不预先下载到本地：直接采用 4.2 给出的 MNE 自动下载写法，在 Python 脚本中按需拉取所需受试者与 run。
+> 更省事的做法：不必手工下载整包。执行 `python scripts/download_data.py --subjects 1 2 3`，由 MNE 按需拉到 `data/`（见 4.6）；4.2 的示例代码也直接走这条路。
 
 **步骤 1：下载压缩包**（约 1.9 GB）
 
@@ -114,7 +114,7 @@ eegmmidb-1.0.0/files/
 | 标准化 | 训练集全局中位数与 IQR，外测沿用 | 不按单被试标准化 |
 | 滤波 | 下游分类 8–30 Hz；预训练不滤波 | 预训练谱损失需宽带信号 |
 
-**配套文件**：`channels.csv`（64 导名称与顺序）、`label_map.json`（run 与标签映射）。
+**配套文件**：`channels.csv`（64 导名称与顺序，已逐文件核对）、`label_map.json`（run 与标签映射）、`scripts/`（读取、核对、划分、质控，见 4.6）。
 
 ### 4.1 环境准备
 
@@ -124,7 +124,7 @@ pip install mne numpy scipy scikit-learn matplotlib
 
 MNE-Python ≥ 1.5.0 即可满足基本读写、滤波、分段和可视化需求。
 
-**前提**：需先按第 3 节完成数据获取与解压，并把示例中的 `DATA_ROOT` 指向数据实际存放位置；若尚未下载，也可跳过手工准备，改用 4.2 给出的 MNE 自动下载写法。
+**前提**：示例首次运行会自动把所需记录下载到 `data/`（`eegbci.load_data` 的 `path` 参数），无需事先准备本地数据；若已按第 3 节手工下载整包，把 `path` 指向该目录即可。
 
 ### 4.2 最小工作流：加载、分段、提取事件
 
@@ -133,14 +133,11 @@ MNE-Python ≥ 1.5.0 即可满足基本读写、滤波、分段和可视化需�
 ```python
 import mne
 import numpy as np
-from pathlib import Path
+from mne.datasets import eegbci
 
-# ---------- 1. 读取数据（DATA_ROOT 按实际存放路径修改）----------
-DATA_ROOT = Path("EEGMMIDB/eegmmidb-1.0.0/files")
-raw = mne.io.read_raw_edf(
-    DATA_ROOT / "S001" / "S001R04.edf",
-    preload=True, verbose="WARNING",
-)
+# ---------- 1. 下载并读取（首次调用自动下载到 data/，已存在则跳过）----------
+fname = eegbci.load_data(1, [4], path="data", update_path=False)[0]
+raw = mne.io.read_raw_edf(fname, preload=True, verbose="WARNING")
 
 # ---------- 2. 统一到项目参数：100 Hz、微伏、原始参考 ----------
 raw.resample(100, verbose="ERROR")                    # 原始 160 Hz（个别 128 Hz）-> 100 Hz，自带抗混叠
@@ -169,37 +166,30 @@ y = epochs.events[:, -1]          # 1 = 左手，2 = 右手
 print(f"Epochs: {X.shape}, labels: {np.unique(y)}")
 ```
 
-若尚未准备本地整包、希望由 MNE 按需自动拉取，可把第 1 步替换为：
-
-```python
-from mne.datasets import eegbci
-raw_fnames = eegbci.load_data(subjects=1, runs=[4])
-raw = mne.io.read_raw_edf(raw_fnames[0], preload=True, verbose="WARNING")
-```
-
 关键点：
 
 - **事件映射必须与 run 类型匹配**：R04/R08/R12 中 T1=左手、T2=右手；若使用 R05/R09/R13（双侧手足执行），T1=双手、T2=双脚，需要在 `event_id` 中相应调整。完整映射见 `label_map.json`。
 - **基线 run 的处理**：R01/R02 只有 T0 标记，通常不用于任务分类，而是作为静息参考，用于 ERD/ERS 的基线对比或伪迹参考。
 - **采样率**：原始 160 Hz（S088/S092/S100 为 128 Hz），按项目口径统一重采样到 100 Hz，此时 Nyquist 为 50 Hz——8–30 Hz 带通安全，截止频率不要超过 50 Hz。
 
-### 4.3 批量处理多名受试者（本地整包）
+### 4.3 批量处理多名受试者
 
-> 前提：已按第 3 节下载并解压数据，且 `DATA_ROOT` 指向实际存放位置；若只下载了部分受试者，循环中的 `if not fname.exists(): continue` 会自动跳过缺失文件，无需改代码。
+> 前提：无需预先下载。首次运行会逐被试拉取，已存在的文件自动跳过；某被试下载或读取失败只跳过该被试，不中断整批。
 
 ```python
-from pathlib import Path
 import mne
+from mne.datasets import eegbci
 
-DATA_ROOT = Path("EEGMMIDB/eegmmidb-1.0.0/files")   # 按实际存放路径修改
 runs_mi = [4, 8, 12]              # 单侧握拳想象
 all_epochs = []
 
 for subj in range(1, 110):        # S001–S109
-    for run in runs_mi:
-        fname = DATA_ROOT / f"S{subj:03d}" / f"S{subj:03d}R{run:02d}.edf"
-        if not fname.exists():
-            continue
+    try:
+        fnames = eegbci.load_data(subj, runs_mi, path="data", update_path=False)
+    except Exception as e:
+        print(f"S{subj:03d} 下载失败，跳过：{e}")
+        continue
+    for fname in fnames:
         try:
             raw = mne.io.read_raw_edf(fname, preload=True, verbose="WARNING")
             raw.resample(100, verbose="ERROR")
@@ -214,20 +204,11 @@ for subj in range(1, 110):        # S001–S109
                             baseline=None, preload=True, verbose="ERROR")
             all_epochs.append(ep)
         except Exception as e:
-            print(f"S{subj:03d} R{run:02d} skipped: {e}")
+            print(f"S{subj:03d} 读取失败，跳过：{e}")
 
 # 拼接所有受试者的 epoch（需确保通道顺序一致）
 X = mne.concatenate_epochs(all_epochs)
 print(X)
-```
-
-若改由 MNE 按需自动下载（不依赖本地整包），可将循环体中的 `fname` 构造替换为：
-
-```python
-from mne.datasets import eegbci
-fnames = eegbci.load_data(subjects=subj, runs=runs_mi, verbose="ERROR")
-for fname in fnames:
-    ...
 ```
 
 ### 4.4 使用 `.event` 文件的注意事项
@@ -245,6 +226,31 @@ EDF+ 注释通道已包含完整事件信息，MNE 的 `events_from_annotations`
 | 运动执行 vs 运动想象 | R03/07/11 vs R04/08/12 | 同侧标签合并后对比 |
 
 运动想象 BCI 中最常用的二分类设置是 **左拳想象 vs 右拳想象**（R04/R08/R12），基线对比通常以 run 内的 T0 段或独立的 R01（睁眼）作为参考。
+
+### 4.6 配套脚本
+
+`scripts/` 下五个脚本，依赖 `mne`、`scipy` 与 `matplotlib`。数据由 MNE 的 `eegbci` 下载器拉到 `data/`（路径相对本目录，不依赖当前工作目录），可用 `--data-root` 指定；输出统一写入 `outputs/`。
+
+```bash
+# 0. 用 MNE 下载（免下 1.9 GB 整包；主任务 run 每人约 8 MB，109 人约 0.7 GB）
+python scripts/download_data.py --subjects 1 2 3
+#    全量 109 人 × 14 run 约 3.4 GB：加 --all-subjects --all-runs
+
+# 1. 核对记录与事件：逐文件统计 T0/T1/T2、时长、采样率与通道顺序
+python scripts/check_labels.py                            # -> outputs/labels_check.csv
+
+# 2. 生成被试级划分（seed=2026，70/15/15，14 个 run 跟随被试）
+python scripts/make_splits.py                             # -> outputs/splits.csv
+
+# 3. 质控：平直道、饱和、60 Hz 工频与样例波形（需已下载 EDF）
+python scripts/qc_report.py --subject 1
+#    -> outputs/qc_metrics.csv / qc_report.md / qc_waveform.png
+
+# 4. 读取器（被上面脚本复用，也可单独调用）
+python scripts/eegmmidb_io.py --epoch
+```
+
+当前仓库只保留 S001–S003（42 条记录）用于跑通流程：`check_labels` 42 条全部 `ok`；`make_splits` 得 1/1/1 人，被试不足 7 人时会强制每组至少 1 人并给出提示。`channels.csv` 的 64 个通道名与顺序已逐文件核对一致。全量 109 人曾完整跑过一次，结论为 1,523 条 `ok`、2 条基线含杂散 T1/T2（S089R01/R02）、1 条截断（S106R05）。
 
 
 ## 5. 引用

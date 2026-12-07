@@ -1,4 +1,4 @@
-# EEGMMIDB (EEG Motor Movement/Imagery Dataset) 使用说明
+# EEGMMIDB (EEG Motor Movement/Imagery Dataset) 数据集获取方式及使用说明
 
 **版本**: 1.0.0 | **发布**: 2009-09-09 | **许可**: Open Data Commons Attribution v1.0
 
@@ -49,137 +49,135 @@ EEG 数据的事件通过注释通道编码，共三种标记：**T0（静息）
 
 ## 3. 获取数据
 
-### 3.1 数据集体积与获取方式
+本数据集为**开放获取**（Open Data Commons Attribution v1.0），无需注册账号、无需签署数据使用协议，可直接从 [PhysioNet](https://www.physionet.org/content/eegmmidb/1.0.0/#files) 下载。页面 "Files" 面板标注 **Total uncompressed size: 3.4 GB**，对应 ZIP 压缩包约 **1.9 GB**，下载与解压的峰值磁盘占用约 **5.5 GB**，请提前预留空间。
 
-**由于数据集过大（1.9G，解压后约3.4G），请自行下载，具体方式有：**
+PhysioNet 在 "Access the files" 栏目下给出四种官方获取途径，内容完全一致（同一份 EDF+ 数据与辅助文件），仅传输方式不同，按使用场景选择即可：
 
-| 方式 | 适用场景 | 体积 |
+| 途径 | 入口 / 命令 | 适用场景 |
 |---|---|---|
-| ① 官方整包下载（推荐） | 需要全部 109 名受试者 | 压缩包 **~1.9 GB**，解压后 **~3.4 GB** |
-| ② 按受试者分包下载 | 只需部分受试者（如 S001–S010） | 单人约 18 MB（14 个 run） |
-| ③ MNE-Python 自动下载 | 先跑通流程、按需取数 | 按 run 增量拉取，缓存在 `~/mne_data` |
-| ④ 镜像与替代格式 | 需要 BIDS / MATLAB / CSV 版本 | 视镜像而定（见 3.5） |
+| ZIP 打包下载 | `https://physionet.org/content/eegmmidb/get-zip/1.0.0/` | 一次取全量，最直接 |
+| PhysioNet 客户端 | `physionet download eegmmidb --version 1.0.0` | 已在用 PhysioNet 工具链 |
+| wget 递归 | `wget -r -N -c -np https://physionet.org/files/eegmmidb/1.0.0/` | Linux/macOS，可断点续传 |
+| AWS S3 同步 | `aws s3 sync --no-sign-request s3://physionet-open/eegmmidb/1.0.0/ <DEST>` | 服务器 / 大批量拉取 |
 
-官方整包下载地址（EDF+ 格式，含 `RECORDS`、`ANNOTATORS`、`wfdbcal` 与电极蒙太奇等辅助文件）：
+### 3.1 ZIP 打包下载
 
+页面上的 "Download the ZIP file (1.9 GB)" 链接指向 `https://physionet.org/content/eegmmidb/get-zip/1.0.0/`，用浏览器打开即可另存。命令行等价写法：
+
+```bash
+# Linux / macOS
+curl -L -C - -o eegmmidb-1.0.0.zip \
+  https://physionet.org/content/eegmmidb/get-zip/1.0.0/
+unzip -q eegmmidb-1.0.0.zip
 ```
-https://physionet.org/static/published-projects/eegmmidb/eeg-motor-movementimagery-dataset-1.0.0.zip
-```
-
-对应页面为 `https://physionet.org/content/eegmmidb/1.0.0/`，可在 "Files" 区域查看文件清单或按受试者子目录（`S001/` … `S109/`）单独下载。
-
-> **磁盘预留**：下载 + 解压的峰值占用约 **5.5 GB**（1.9 GB 压缩包 + 3.4 GB 解压内容）。空间紧张时可解压完成后删除 zip；数据解压后约 1,500+ 个小文件，务必放在本地磁盘而非同步盘。
-
-### 3.2 Windows 系统获取步骤
-
-以下命令在 **PowerShell**（Windows 10/11 自带）中执行，可在任意磁盘空间充足的目录下运行，下面以项目根目录 `TopoScaleEEG/` 为例。
-
-**步骤 1：创建目录并下载（约 1.9 GB，视带宽需数分钟至数十分钟）**
 
 ```powershell
-New-Item -ItemType Directory -Force -Path EEGMMIDB | Out-Null
-Set-Location EEGMMIDB
-
-# curl.exe 为 Windows 10 1803+ 自带；-L 跟随重定向，-C - 支持断点续传
+# Windows PowerShell（curl.exe 为 Win10 1803+ 自带）
 curl.exe -L -C - -o eegmmidb-1.0.0.zip `
-  https://physionet.org/static/published-projects/eegmmidb/eeg-motor-movementimagery-dataset-1.0.0.zip
+  https://physionet.org/content/eegmmidb/get-zip/1.0.0/
+Expand-Archive -Path eegmmidb-1.0.0.zip -DestinationPath .
 ```
 
-**步骤 2：校验完整性（可选，但推荐）**
+解压后得到 `eegmmidb-1.0.0/files/`，其下即为受试者目录与辅助文件（结构见 3.5）。
 
-```powershell
-# 文件大小应约为 1.9 GB（约 2,000,000,000 字节量级）
-Get-Item eegmmidb-1.0.0.zip | Select-Object Name, Length
-Get-FileHash eegmmidb-1.0.0.zip -Algorithm SHA256
-```
+> `-C -` 表示断点续传，中断后重跑同一命令即可接续。Windows 上请避免用 PowerShell 5.1 的 `Invoke-WebRequest`——它会把整个响应读入内存，下载 GB 级文件既慢又容易失败。ZIP 包内已自带 `eegmmidb-1.0.0/` 一层，解压到当前目录即可，不要再嵌套一层同名目录。
 
-**步骤 3：解压（约 3.4 GB）**
+### 3.2 PhysioNet 客户端
 
-```powershell
-# 方式 A：PowerShell 内置，无需额外软件
-Expand-Archive -Path eegmmidb-1.0.0.zip -DestinationPath . -Force
-
-# 方式 B：已安装 7-Zip 时更快
-# & "C:\Program Files\7-Zip\7z.exe" x eegmmidb-1.0.0.zip -o. -y
-```
-
-完成后应存在 `EEGMMIDB\eegmmidb-1.0.0\files\S001\S001R01.edf`，即表示获取成功。
-
-**Windows 注意事项**：
-
-- PowerShell 5.1 的 `Invoke-WebRequest` 下载大文件极慢且占用内存，**请优先使用 `curl.exe`**；若系统缺少 `curl.exe`，可用浏览器打开上面的下载地址另存到 `EEGMMIDB\` 目录。
-- 不要将数据放在 OneDrive、坚果云等同步目录内——1,500+ 个 EDF 小文件会触发大量同步，显著拖慢解压与读取。
-- `Expand-Archive` 解压上万个小文件需数分钟至十几分钟，属正常现象，请勿中途关闭窗口。
-- 若改用 7-Zip / WinRAR，请选择"解压到当前文件夹"，避免多出一层嵌套目录导致路径不匹配。
-
-### 3.3 Linux / macOS 系统获取步骤
+PhysioNet 提供官方命令行客户端，可按版本号拉取整库（安装说明见 `https://github.com/MIT-LCP/physionet#installation`）：
 
 ```bash
-# 步骤 1：创建目录并下载（-c 支持断点续传）
-mkdir -p EEGMMIDB && cd EEGMMIDB
-wget -c -O eegmmidb-1.0.0.zip \
-  https://physionet.org/static/published-projects/eegmmidb/eeg-motor-movementimagery-dataset-1.0.0.zip
-
-# 若使用 curl 替代：
-# curl -L -C - -o eegmmidb-1.0.0.zip <同上 URL>
-
-# 步骤 2：校验（可选）
-ls -lh eegmmidb-1.0.0.zip
-sha256sum eegmmidb-1.0.0.zip
-
-# 步骤 3：解压到当前目录
-unzip -q eegmmidb-1.0.0.zip -d .
-
-# 缺少 unzip 时：Ubuntu/Debian 用 sudo apt install unzip；
-# CentOS/RHEL 用 sudo yum install unzip；macOS 可用 ditto -x -k eegmmidb-1.0.0.zip .
+pip install physionet
+physionet download eegmmidb --version 1.0.0
 ```
 
-**Linux 注意事项**：
+适合已在使用 PhysioNet 其他数据集的场景，下载结果与 ZIP 包一致，均为全量获取。
 
-- 无图形界面的服务器上，建议在 `tmux` / `screen` 会话中执行下载，避免 SSH 断连中断；中断后重新执行 `wget -c` 即可续传。
-- PhysioNet 对并发连接有速率限制，**不要用多线程/多进程并行下载整包**，否则可能被限速甚至拒绝；确需并行请按受试者目录分批进行。
-- 解压后可用 `cd eegmmidb-1.0.0/files && sha256sum -c SHA256SUMS.txt` 逐个校验（文件较多，耗时较长）。
-- 若解压出的目录为只读，执行 `chmod -R u+w eegmmidb-1.0.0` 便于后续处理。
+### 3.3 wget 递归下载
 
-**只下载部分受试者**（两系统通用）：把整包地址换成受试者目录即可，例如仅取 S001：
+页面给出的原始命令为：
 
 ```bash
-# Linux：递归下载 S001 目录（--cut-dirs=3 去掉 files/eegmmidb/1.0.0 三层前缀）
+wget -r -N -c -np https://physionet.org/files/eegmmidb/1.0.0/
+```
+
+其中 `-r` 递归、`-N` 按时间戳增量更新、`-c` 断点续传、`-np` 不向父目录回溯。该命令会在当前目录重建 `physionet.org/files/eegmmidb/1.0.0/` 的域名层级；若希望直接落到 `eegmmidb-1.0.0/files/` 下（与 3.5 的结构一致），追加 `-nH --cut-dirs=3` 并指定输出目录：
+
+```bash
+wget -r -N -c -np -nH --cut-dirs=3 \
+  https://physionet.org/files/eegmmidb/1.0.0/ \
+  -P eegmmidb-1.0.0/files/
+```
+
+**只取部分受试者**时，把 URL 换成受试者目录即可，例如仅下载 S001：
+
+```bash
 wget -r -N -c -np -nH --cut-dirs=3 \
   https://physionet.org/files/eegmmidb/1.0.0/S001/ \
-  -P EEGMMIDB/eegmmidb-1.0.0/files/
+  -P eegmmidb-1.0.0/files/
 ```
 
-```powershell
-# Windows：逐文件下载 S001 的 14 个 run
-$base = "https://physionet.org/files/eegmmidb/1.0.0/S001"
-$dest = "EEGMMIDB\eegmmidb-1.0.0\files\S001"
-New-Item -ItemType Directory -Force -Path $dest | Out-Null
-1..14 | ForEach-Object {
-    $run = "S001R{0:D2}" -f $_
-    curl.exe -L -C - -o "$dest\$run.edf"       "$base/$run.edf"
-    curl.exe -L -C - -o "$dest\$run.edf.event" "$base/$run.edf.event"
-}
+**只取单个文件**时，在文件 URL 末尾加 `?download`，例如 `https://physionet.org/files/eegmmidb/1.0.0/64_channel_sharbrough.png?download`。
+
+### 3.4 AWS 公开桶同步
+
+数据同时托管在 PhysioNet 的公开 S3 桶中，`--no-sign-request` 表示匿名访问，无需 AWS 账号或密钥：
+
+```bash
+aws s3 sync --no-sign-request \
+  s3://physionet-open/eegmmidb/1.0.0/ eegmmidb-1.0.0/
 ```
 
-### 3.4 通过 MNE-Python 自动下载
+该方式支持并发分片，适合在服务器上批量拉取，通常比单线程 wget 更快；同步完成后同样得到 `eegmmidb-1.0.0/files/`。
 
-MNE 内置了 `mne.datasets.eegbci` 模块，可在首次调用时自动从 PhysioNet 拉取数据并缓存到本地（默认 `~/mne_data`，可通过环境变量 `MNE_DATASETS_EEGBCI_PATH` 改到空间充足的其他磁盘）：
+### 3.5 文件结构
 
-```python
-from mne.datasets import eegbci
+解压后 `eegmmidb-1.0.0/files/` 下为 109 个受试者目录（`S001/` … `S109/`）与 7 个辅助文件：
 
-# 下载受试者 1 的指定 run（返回本地文件路径）
-raw_fnames = eegbci.load_data(subjects=1, runs=[3, 7, 11])
+| 辅助文件 | 大小 | 用途 |
+|---|---|---|
+| `RECORDS` | 25.3 KB | 全部记录清单，WFDB 工具按此遍历 |
+| `ANNOTATORS` | 24 B | 标注器名称（`event`） |
+| `wfdbcal` | 1.6 KB | 采样率、增益等标定信息 |
+| `SHA256SUMS.txt` | 253.8 KB | 各文件的 SHA256 校验值 |
+| `64_channel_sharbrough.png` | 61.8 KB | 64 导电极位置图（现行版） |
+| `64_channel_sharbrough.pdf` | 16.9 KB | 同上，矢量版 |
+| `64_channel_sharbrough-old.png` | 56.1 KB | 旧版电极图（2009 年） |
+
+每个受试者目录下为 14 条 EDF+ 记录（`SxxxR01.edf` … `SxxxR14.edf`）及对应的 14 个 `.event` 标注文件，共 28 个文件；109 名受试者合计约 3,000 个文件。整体结构如下：
+
+```
+eegmmidb-1.0.0/
+└── files/
+    ├── RECORDS
+    ├── ANNOTATORS
+    ├── wfdbcal
+    ├── SHA256SUMS.txt
+    ├── 64_channel_sharbrough.png
+    ├── 64_channel_sharbrough.pdf
+    ├── 64_channel_sharbrough-old.png
+    ├── S001/
+    │   ├── S001R01.edf
+    │   ├── S001R01.edf.event
+    │   ├── S001R02.edf
+    │   └── ... (共 14 条记录 + 14 个 .event)
+    ├── S002/
+    └── ... (至 S109)
 ```
 
-> 该接口按"受试者 + run"逐个下载，不会一次性拉取 1.9 GB 整包，适合按需取数；若需全量数据（109 人 × 14 run），仍建议用 3.2 / 3.3 的整包方式，避免逐文件请求的低效与限速风险。
+> EDF+ 文件的注释通道已内嵌事件标记，`.event` 文件是供 PhysioToolkit 使用的同内容副本；用 MNE 读取时无需加载 `.event`（详见 4.4）。
 
-### 3.5 镜像与替代格式
+### 3.6 获取时的注意事项
 
-- **OpenNeuro BIDS 镜像**（ds004362）：CC0 许可，BIDS 目录结构，适合 BIDS 生态工具链。
-- **Mendeley Data 结构化版本**：将原始数据整理为 MATLAB `.mat` 和 CSV 格式，便于非 EDF 用户直接加载。
-- **Hugging Face 镜像**：`raei/Schalk-2009-EEGMotorMovementImagery`，保持原始目录结构不变。
+- **磁盘空间**：压缩包 1.9 GB + 解压后 3.4 GB，峰值约 5.5 GB；空间紧张可在解压完成后删除 ZIP。
+- **完整性校验**：解压后进入数据目录执行 `sha256sum -c SHA256SUMS.txt`（Windows 可用 `Get-FileHash` 逐项比对）。文件数量多，校验耗时较长，可只抽查关键记录。
+- **断点续传**：`wget -c` / `curl -C -` 均支持中断续传；`wget -r -N` 重跑可补齐缺失文件。
+- **并发限制**：PhysioNet 对高并发连接有限速，避免多线程并行拉取整库；确需并行请按受试者目录分批。
+- **路径层级**：`wget -r` 默认保留 `physionet.org/files/...` 层级，务必配合 `-nH --cut-dirs=3 -P eegmmidb-1.0.0/files/` 使用，否则读取路径会与示例不符。
+- **部分下载的清单问题**：`RECORDS` 始终是 109 人的全量清单，只下载部分受试者时，按清单遍历需自行跳过缺失文件。
+- **通道编号**：记录内信号索引为 0–63，而电极位置图标注为 1–64，做通道映射时注意差一。
+- **许可与署名**：ODC-BY v1.0 允许自由使用与再分发，但须保留署名；引用格式见第 5 节。
+- **存放位置**：约 3,000 个小文件，避免放在 OneDrive、坚果云等同步盘，否则解压与读取都会明显变慢。
 
 
 ## 4. 使用说明
@@ -192,7 +190,7 @@ pip install mne numpy scipy scikit-learn matplotlib
 
 MNE-Python ≥ 1.5.0 即可满足基本读写、滤波、分段和可视化需求。
 
-**前提**：需先按第 3 节完成数据获取与解压，并把示例中的 `DATA_ROOT` 指向数据实际存放位置；若尚未下载，也可直接跳过手工准备，改用 3.4 的 MNE 自动下载方式（下文示例中已给出等价写法）。
+**前提**：需先按第 3 节完成数据获取与解压，并把示例中的 `DATA_ROOT` 指向数据实际存放位置；若尚未下载，也可跳过手工准备，改用 4.2 给出的 MNE 自动下载写法。
 
 ### 4.2 最小工作流：加载、分段、提取事件
 
@@ -250,7 +248,7 @@ raw = mne.io.read_raw_edf(raw_fnames[0], preload=True, verbose="WARNING")
 
 ### 4.3 批量处理多名受试者（本地整包）
 
-> 前提：已按 3.2 / 3.3 下载并解压数据，且 `DATA_ROOT` 指向实际存放位置；若只下载了部分受试者，循环中的 `if not fname.exists(): continue` 会自动跳过缺失文件，无需改代码。
+> 前提：已按第 3 节下载并解压数据，且 `DATA_ROOT` 指向实际存放位置；若只下载了部分受试者，循环中的 `if not fname.exists(): continue` 会自动跳过缺失文件，无需改代码。
 
 ```python
 from pathlib import Path

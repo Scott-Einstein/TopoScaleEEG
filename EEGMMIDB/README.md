@@ -49,135 +49,47 @@ EEG 数据的事件通过注释通道编码，共三种标记：**T0（静息）
 
 ## 3. 获取数据
 
-本数据集为**开放获取**（Open Data Commons Attribution v1.0），无需注册账号、无需签署数据使用协议，可直接从 [PhysioNet](https://www.physionet.org/content/eegmmidb/1.0.0/#files) 下载。页面 "Files" 面板标注 **Total uncompressed size: 3.4 GB**，对应 ZIP 压缩包约 **1.9 GB**，下载与解压的峰值磁盘占用约 **5.5 GB**，请提前预留空间。
+**目标**：从 PhysioNet 下载 eegmmidb 1.0.0 全量数据，解压后在本地得到 `eegmmidb-1.0.0/files/`（约 3.4 GB），第 4 节的代码即可直接读取。
 
-PhysioNet 在 "Access the files" 栏目下给出四种官方获取途径，内容完全一致（同一份 EDF+ 数据与辅助文件），仅传输方式不同，按使用场景选择即可：
-
-| 途径 | 入口 / 命令 | 适用场景 |
-|---|---|---|
-| ZIP 打包下载 | `https://physionet.org/content/eegmmidb/get-zip/1.0.0/` | 一次取全量，最直接 |
-| PhysioNet 客户端 | `physionet download eegmmidb --version 1.0.0` | 已在用 PhysioNet 工具链 |
-| wget 递归 | `wget -r -N -c -np https://physionet.org/files/eegmmidb/1.0.0/` | Linux/macOS，可断点续传 |
-| AWS S3 同步 | `aws s3 sync --no-sign-request s3://physionet-open/eegmmidb/1.0.0/ <DEST>` | 服务器 / 大批量拉取 |
-
-### 3.1 ZIP 打包下载
-
-页面上的 "Download the ZIP file (1.9 GB)" 链接指向 `https://physionet.org/content/eegmmidb/get-zip/1.0.0/`，用浏览器打开即可另存。命令行等价写法：
+**步骤 1：下载压缩包**（约 1.9 GB）
 
 ```bash
-# Linux / macOS
-curl -L -C - -o eegmmidb-1.0.0.zip \
+curl -L -o eegmmidb-1.0.0.zip \
   https://physionet.org/content/eegmmidb/get-zip/1.0.0/
-unzip -q eegmmidb-1.0.0.zip
+```
+
+**步骤 2：解压**（解压后约 3.4 GB）
+
+```bash
+unzip eegmmidb-1.0.0.zip
 ```
 
 ```powershell
-# Windows PowerShell（curl.exe 为 Win10 1803+ 自带）
-curl.exe -L -C - -o eegmmidb-1.0.0.zip `
-  https://physionet.org/content/eegmmidb/get-zip/1.0.0/
+# Windows PowerShell 等价写法
 Expand-Archive -Path eegmmidb-1.0.0.zip -DestinationPath .
 ```
 
-解压后得到 `eegmmidb-1.0.0/files/`，其下即为受试者目录与辅助文件（结构见 3.5）。
-
-> `-C -` 表示断点续传，中断后重跑同一命令即可接续。Windows 上请避免用 PowerShell 5.1 的 `Invoke-WebRequest`——它会把整个响应读入内存，下载 GB 级文件既慢又容易失败。ZIP 包内已自带 `eegmmidb-1.0.0/` 一层，解压到当前目录即可，不要再嵌套一层同名目录。
-
-### 3.2 PhysioNet 客户端
-
-PhysioNet 提供官方命令行客户端，可按版本号拉取整库（安装说明见 `https://github.com/MIT-LCP/physionet#installation`）：
+**步骤 3：确认结果**
 
 ```bash
-pip install physionet
-physionet download eegmmidb --version 1.0.0
+ls eegmmidb-1.0.0/files/S001/S001R01.edf
 ```
 
-适合已在使用 PhysioNet 其他数据集的场景，下载结果与 ZIP 包一致，均为全量获取。
-
-### 3.3 wget 递归下载
-
-页面给出的原始命令为：
-
-```bash
-wget -r -N -c -np https://physionet.org/files/eegmmidb/1.0.0/
-```
-
-其中 `-r` 递归、`-N` 按时间戳增量更新、`-c` 断点续传、`-np` 不向父目录回溯。该命令会在当前目录重建 `physionet.org/files/eegmmidb/1.0.0/` 的域名层级；若希望直接落到 `eegmmidb-1.0.0/files/` 下（与 3.5 的结构一致），追加 `-nH --cut-dirs=3` 并指定输出目录：
-
-```bash
-wget -r -N -c -np -nH --cut-dirs=3 \
-  https://physionet.org/files/eegmmidb/1.0.0/ \
-  -P eegmmidb-1.0.0/files/
-```
-
-**只取部分受试者**时，把 URL 换成受试者目录即可，例如仅下载 S001：
-
-```bash
-wget -r -N -c -np -nH --cut-dirs=3 \
-  https://physionet.org/files/eegmmidb/1.0.0/S001/ \
-  -P eegmmidb-1.0.0/files/
-```
-
-**只取单个文件**时，在文件 URL 末尾加 `?download`，例如 `https://physionet.org/files/eegmmidb/1.0.0/64_channel_sharbrough.png?download`。
-
-### 3.4 AWS 公开桶同步
-
-数据同时托管在 PhysioNet 的公开 S3 桶中，`--no-sign-request` 表示匿名访问，无需 AWS 账号或密钥：
-
-```bash
-aws s3 sync --no-sign-request \
-  s3://physionet-open/eegmmidb/1.0.0/ eegmmidb-1.0.0/
-```
-
-该方式支持并发分片，适合在服务器上批量拉取，通常比单线程 wget 更快；同步完成后同样得到 `eegmmidb-1.0.0/files/`。
-
-### 3.5 文件结构
-
-解压后 `eegmmidb-1.0.0/files/` 下为 109 个受试者目录（`S001/` … `S109/`）与 7 个辅助文件：
-
-| 辅助文件 | 大小 | 用途 |
-|---|---|---|
-| `RECORDS` | 25.3 KB | 全部记录清单，WFDB 工具按此遍历 |
-| `ANNOTATORS` | 24 B | 标注器名称（`event`） |
-| `wfdbcal` | 1.6 KB | 采样率、增益等标定信息 |
-| `SHA256SUMS.txt` | 253.8 KB | 各文件的 SHA256 校验值 |
-| `64_channel_sharbrough.png` | 61.8 KB | 64 导电极位置图（现行版） |
-| `64_channel_sharbrough.pdf` | 16.9 KB | 同上，矢量版 |
-| `64_channel_sharbrough-old.png` | 56.1 KB | 旧版电极图（2009 年） |
-
-每个受试者目录下为 14 条 EDF+ 记录（`SxxxR01.edf` … `SxxxR14.edf`）及对应的 14 个 `.event` 标注文件，共 28 个文件；109 名受试者合计约 3,000 个文件。整体结构如下：
+能列出该文件即表示数据已就位，目录结构如下：
 
 ```
-eegmmidb-1.0.0/
-└── files/
-    ├── RECORDS
-    ├── ANNOTATORS
-    ├── wfdbcal
-    ├── SHA256SUMS.txt
-    ├── 64_channel_sharbrough.png
-    ├── 64_channel_sharbrough.pdf
-    ├── 64_channel_sharbrough-old.png
-    ├── S001/
-    │   ├── S001R01.edf
-    │   ├── S001R01.edf.event
-    │   ├── S001R02.edf
-    │   └── ... (共 14 条记录 + 14 个 .event)
-    ├── S002/
-    └── ... (至 S109)
+eegmmidb-1.0.0/files/
+├── RECORDS / ANNOTATORS / wfdbcal / SHA256SUMS.txt
+├── 64_channel_sharbrough.png / .pdf
+├── S001/    S001R01.edf … S001R14.edf（每个记录配同名 .event）
+└── …        S109/
 ```
 
-> EDF+ 文件的注释通道已内嵌事件标记，`.event` 文件是供 PhysioToolkit 使用的同内容副本；用 MNE 读取时无需加载 `.event`（详见 4.4）。
+**关键提示**
 
-### 3.6 获取时的注意事项
-
-- **磁盘空间**：压缩包 1.9 GB + 解压后 3.4 GB，峰值约 5.5 GB；空间紧张可在解压完成后删除 ZIP。
-- **完整性校验**：解压后进入数据目录执行 `sha256sum -c SHA256SUMS.txt`（Windows 可用 `Get-FileHash` 逐项比对）。文件数量多，校验耗时较长，可只抽查关键记录。
-- **断点续传**：`wget -c` / `curl -C -` 均支持中断续传；`wget -r -N` 重跑可补齐缺失文件。
-- **并发限制**：PhysioNet 对高并发连接有限速，避免多线程并行拉取整库；确需并行请按受试者目录分批。
-- **路径层级**：`wget -r` 默认保留 `physionet.org/files/...` 层级，务必配合 `-nH --cut-dirs=3 -P eegmmidb-1.0.0/files/` 使用，否则读取路径会与示例不符。
-- **部分下载的清单问题**：`RECORDS` 始终是 109 人的全量清单，只下载部分受试者时，按清单遍历需自行跳过缺失文件。
-- **通道编号**：记录内信号索引为 0–63，而电极位置图标注为 1–64，做通道映射时注意差一。
-- **许可与署名**：ODC-BY v1.0 允许自由使用与再分发，但须保留署名；引用格式见第 5 节。
-- **存放位置**：约 3,000 个小文件，避免放在 OneDrive、坚果云等同步盘，否则解压与读取都会明显变慢。
+- 预留约 **5.5 GB** 磁盘（1.9 GB 压缩包 + 3.4 GB 解压内容）；解压成功后 ZIP 可删除。
+- 下载中断时重跑同一命令并加 `-C -`，即可断点续传。
+- 数据为约 3,000 个小文件，请放在本地磁盘，不要放在 OneDrive 等同步目录。
 
 
 ## 4. 使用说明

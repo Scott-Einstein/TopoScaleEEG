@@ -1,0 +1,54 @@
+{
+  "dataset": "EEGMMIDB",
+  "full_name": "EEG Motor Movement/Imagery Dataset",
+  "version": "1.0.0",
+  "source": "https://physionet.org/content/eegmmidb/1.0.0/",
+  "license": "ODC-BY-1.0",
+  "n_subjects": 109,
+  "runs_per_subject": 14,
+  "subject_dir_pattern": "S{subject:03d}",
+  "file_name_pattern": "S{subject:03d}R{run:02d}.edf",
+  "sampling_rate_hz": 160,
+  "n_channels": 64,
+  "channel_table": "channels.csv",
+  "edf_annotation": {
+    "codes": ["T0", "T1", "T2"],
+    "bci2000_target_code": {"T0": 0, "T1": 1, "T2": 2},
+    "note": "事件已内嵌于 EDF+ 注释通道，MNE 的 events_from_annotations 可直接读取；.event 文件为同内容副本，无需额外加载。"
+  },
+  "event_labels": {
+    "rest": "静息段（T0），约 4 秒",
+    "left_hand": "左手握拳（执行或想象）",
+    "right_hand": "右手握拳（执行或想象）",
+    "both_fists": "双手握拳（执行或想象）",
+    "both_feet": "双脚运动（执行或想象）"
+  },
+  "critical_note": "T1/T2 的含义随 run 号变化：单侧握拳 run 中 T1=左手、T2=右手；双侧手足 run 中 T1=双手、T2=双脚。任何标签映射都必须先读 run 号，不能全局写死。",
+  "main_task": {
+    "name": "left_vs_right_hand_imagery",
+    "runs": [4, 8, 12],
+    "window_sec": [1.0, 3.0],
+    "window_note": "以事件标记时刻为 0 点，截取 [1, 3) 秒；与 proposal 一致，避开视觉 cue 的瞬态响应。",
+    "event_to_label": {"T1": "left_hand", "T2": "right_hand"},
+    "label_ids": {"left_hand": 1, "right_hand": 2},
+    "unit_of_prediction": "trial（每个事件一个样本）"
+  },
+  "baseline_runs": [1, 2],
+  "baseline_note": "R01/R02 仅有 T0，不入分类；可作为静息参考或 ERD/ERS 基线。",
+  "runs": {
+    "1": {"paradigm": "baseline", "eyes": "open", "duration_sec": 60, "repetition": null, "event_to_label": {"T0": "rest"}, "usable_as_task": false},
+    "2": {"paradigm": "baseline", "eyes": "closed", "duration_sec": 60, "repetition": null, "event_to_label": {"T0": "rest"}, "usable_as_task": false},
+    "3": {"paradigm": "unilateral_fist_execution", "eyes": null, "duration_sec": 120, "repetition": 1, "event_to_label": {"T0": "rest", "T1": "left_hand", "T2": "right_hand"}, "usable_as_task": true},
+    "4": {"paradigm": "unilateral_fist_imagery", "eyes": null, "duration_sec": 120, "repetition": 1, "event_to_label": {"T0": "rest", "T1": "left_hand", "T2": "right_hand"}, "usable_as_task": true},
+    "5": {"paradigm": "bilateral_fist_feet_execution", "eyes": null, "duration_sec": 120, "repetition": 1, "event_to_label": {"T0": "rest", "T1": "both_fists", "T2": "both_feet"}, "usable_as_task": true},
+    "6": {"paradigm": "bilateral_fist_feet_imagery", "eyes": null, "duration_sec": 120, "repetition": 1, "event_to_label": {"T0": "rest", "T1": "both_fists", "T2": "both_feet"}, "usable_as_task": true},
+    "7": {"paradigm": "unilateral_fist_execution", "eyes": null, "duration_sec": 120, "repetition": 2, "event_to_label": {"T0": "rest", "T1": "left_hand", "T2": "right_hand"}, "usable_as_task": true},
+    "8": {"paradigm": "unilateral_fist_imagery", "eyes": null, "duration_sec": 120, "repetition": 2, "event_to_label": {"T0": "rest", "T1": "left_hand", "T2": "right_hand"}, "usable_as_task": true},
+    "9": {"paradigm": "bilateral_fist_feet_execution", "eyes": null, "duration_sec": 120, "repetition": 2, "event_to_label": {"T0": "rest", "T1": "both_fists", "T2": "both_feet"}, "usable_as_task": true},
+    "10": {"paradigm": "bilateral_fist_feet_imagery", "eyes": null, "duration_sec": 120, "repetition": 2, "event_to_label": {"T0": "rest", "T1": "both_fists", "T2": "both_feet"}, "usable_as_task": true},
+    "11": {"paradigm": "unilateral_fist_execution", "eyes": null, "duration_sec": 120, "repetition": 3, "event_to_label": {"T0": "rest", "T1": "left_hand", "T2": "right_hand"}, "usable_as_task": true},
+    "12": {"paradigm": "unilateral_fist_imagery", "eyes": null, "duration_sec": 120, "repetition": 3, "event_to_label": {"T0": "rest", "T1": "left_hand", "T2": "right_hand"}, "usable_as_task": true},
+    "13": {"paradigm": "bilateral_fist_feet_execution", "eyes": null, "duration_sec": 120, "repetition": 3, "event_to_label": {"T0": "rest", "T1": "both_fists", "T2": "both_feet"}, "usable_as_task": true},
+    "14": {"paradigm": "bilateral_fist_feet_imagery", "eyes": null, "duration_sec": 120, "repetition": 3, "event_to_label": {"T0": "rest", "T1": "both_fists", "T2": "both_feet"}, "usable_as_task": true}
+  }
+}

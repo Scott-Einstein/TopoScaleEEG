@@ -13,7 +13,7 @@ EEGMMIDB 是由 BCI2000 团队（Wadsworth Center 与 University of Tübingen �
 |---|---|
 | 受试者 | 109 名健康志愿者（S001–S109） |
 | 通道数 | 64 通道头皮 EEG，国际 10-10 系统 |
-| 采样率 | 160 Hz |
+| 采样率 | 160 Hz（S088/S092/S100 为 128 Hz；本项目统一重采样至 100 Hz，见第 4 节） |
 | 记录格式 | EDF+（含注释通道），配对应的 `.event` 文件 |
 | 每人记录数 | 14 次 run（R01–R14） |
 | 总记录数 | 约 1,500+ 条，单条时长 1–2 分钟 |
@@ -31,6 +31,8 @@ EEGMMIDB 是由 BCI2000 团队（Wadsworth Center 与 University of Tübingen �
 | R06, R10, R14 | 2 min | **想象**双侧握拳 / 双侧脚动 |
 
 前两个 run 为静息基线，用于对照分析；后 12 个 run 为 4 种任务条件的 3 次重复，覆盖了实际运动与运动想象两种模态，以及单侧（左/右）与双侧（手/脚）两种任务结构。
+
+> **数据实况**（已逐文件核查 1,526 条记录）：109 人全部可读，无缺失或损坏，无需剔除受试者；采样率除 S088/S092/S100 为 128 Hz 外均为 160 Hz；每个 run 的 trial 数并非固定 15（S088/S092 约 19 个），不要硬编码；S106R05 仅 37 秒，勿用于分析。
 
 
 ## 2. 事件标记（Annotation）说明
@@ -96,6 +98,24 @@ eegmmidb-1.0.0/files/
 
 ## 4. 使用说明
 
+**本项目统一参数**（与 proposal 一致；下文示例代码已按此设置，其他写法仅作参考）：
+
+| 项目 | 统一取值 | 说明 |
+|---|---|---|
+| 采样率 | 100 Hz（统一重采样） | 原始 160 Hz，但 S088/S092/S100 为 128 Hz，故不可假设固定采样率；重采样后 Nyquist 为 50 Hz |
+| 单位 | µV | MNE 读 EDF 默认伏特，需 ×1e6 |
+| 参考 | 保留原始参考，不做重参考 | 不要调用 `set_eeg_reference` |
+| 通道 | 全部 64 导，保留通道掩码 | 名称与顺序见 `channels.csv` |
+| 任务 run | R04、R08、R12 | 左右手运动想象 |
+| 标签 | T1→1（左手），T2→2（右手） | 完整映射见 `label_map.json` |
+| 时间窗 | 提示后 **[1, 3) 秒**（`tmin=1.0, tmax=3.0`） | 避开视觉 cue 的瞬态响应 |
+| 基线 run | R01、R02 不入分类 | 仅作静息参考 |
+| 划分 | 被试级 70% / 15% / 15%，seed=2026 | 同一受试者的 run 不跨集合 |
+| 标准化 | 训练集全局中位数与 IQR，外测沿用 | 不按单被试标准化 |
+| 滤波 | 下游分类 8–30 Hz；预训练不滤波 | 预训练谱损失需宽带信号 |
+
+**配套文件**：`channels.csv`（64 导名称与顺序）、`label_map.json`（run 与标签映射）。
+
 ### 4.1 环境准备
 
 ```bash
@@ -122,26 +142,29 @@ raw = mne.io.read_raw_edf(
     preload=True, verbose="WARNING",
 )
 
-# ---------- 2. 事件提取 ----------
-# T1 -> 左拳，T2 -> 右拳（单侧握拳 run 的映射）
+# ---------- 2. 统一到项目参数：100 Hz、微伏、原始参考 ----------
+raw.resample(100, verbose="ERROR")                    # 原始 160 Hz（个别 128 Hz）-> 100 Hz，自带抗混叠
+raw.apply_function(lambda x: x * 1e6, verbose=False)  # V -> µV
+# 不做重参考：proposal 要求保留原始参考
+
+# ---------- 3. 事件提取 ----------
+# T1 -> 左手，T2 -> 右手（仅适用于单侧握拳 run）
 events, event_id = mne.events_from_annotations(
     raw, event_id={"T1": 1, "T2": 2}, verbose="ERROR"
 )
 
-# ---------- 3. 预处理（示例：带通 + 重参考）----------
+# ---------- 4. 预处理（下游分类用 8-30 Hz；预训练不要做这一步）----------
 raw.filter(8., 30., fir_design="firwin", skip_by_annotation="edge")
-raw.set_eeg_reference("average", projection=False, verbose=False)
 
-# ---------- 4. 分段（运动想象主动阶段）----------
-# 以事件为起点，取 0.5–3.5 s（避开视觉 cue 的瞬态响应）
+# ---------- 5. 分段：提示后 [1, 3) 秒 ----------
 epochs = mne.Epochs(
     raw, events, event_id=event_id,
-    tmin=0.5, tmax=3.5, baseline=None,
+    tmin=1.0, tmax=3.0, baseline=None,
     preload=True, verbose="ERROR",
 )
 
 X = epochs.get_data(copy=True)   # shape: (n_epochs, n_channels, n_times)
-y = epochs.events[:, -1]          # 1 = 左拳，2 = 右拳
+y = epochs.events[:, -1]          # 1 = 左手，2 = 右手
 
 print(f"Epochs: {X.shape}, labels: {np.unique(y)}")
 ```
@@ -156,9 +179,9 @@ raw = mne.io.read_raw_edf(raw_fnames[0], preload=True, verbose="WARNING")
 
 关键点：
 
-- **事件映射必须与 run 类型匹配**：R04/R08/R12 中 T1=左拳、T2=右拳；若使用 R05/R09/R13（双侧手足执行），T1=双拳、T2=双脚，需要在 `event_id` 中相应调整。
+- **事件映射必须与 run 类型匹配**：R04/R08/R12 中 T1=左手、T2=右手；若使用 R05/R09/R13（双侧手足执行），T1=双手、T2=双脚，需要在 `event_id` 中相应调整。完整映射见 `label_map.json`。
 - **基线 run 的处理**：R01/R02 只有 T0 标记，通常不用于任务分类，而是作为静息参考，用于 ERD/ERS 的基线对比或伪迹参考。
-- **采样率 160 Hz** 相对较低，滤波截止频率应避免超过 Nyquist（80 Hz），运动想象常用的 mu（8–13 Hz）和 beta（13–30 Hz）频段完全在可用范围内。
+- **采样率**：原始 160 Hz（S088/S092/S100 为 128 Hz），按项目口径统一重采样到 100 Hz，此时 Nyquist 为 50 Hz——8–30 Hz 带通安全，截止频率不要超过 50 Hz。
 
 ### 4.3 批量处理多名受试者（本地整包）
 
@@ -179,13 +202,15 @@ for subj in range(1, 110):        # S001–S109
             continue
         try:
             raw = mne.io.read_raw_edf(fname, preload=True, verbose="WARNING")
+            raw.resample(100, verbose="ERROR")
+            raw.apply_function(lambda x: x * 1e6, verbose=False)
             raw.filter(8., 30., fir_design="firwin", skip_by_annotation="edge")
             events, eid = mne.events_from_annotations(
                 raw, event_id={"T1": 1, "T2": 2}, verbose="ERROR"
             )
             if len(events) == 0:
                 continue
-            ep = mne.Epochs(raw, events, eid, tmin=0.5, tmax=3.5,
+            ep = mne.Epochs(raw, events, eid, tmin=1.0, tmax=3.0,
                             baseline=None, preload=True, verbose="ERROR")
             all_epochs.append(ep)
         except Exception as e:

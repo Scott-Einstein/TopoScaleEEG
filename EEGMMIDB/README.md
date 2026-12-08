@@ -51,7 +51,7 @@ EEG 数据的事件通过注释通道编码，共三种标记：**T0（静息）
 
 ## 3. 获取数据
 
-**目标**：从 [PhysioNet](https://www.physionet.org/content/eegmmidb/1.0.0/) 下载 eegmmidb 1.0.0 全量数据，解压后在本地得到 `eegmmidb-1.0.0/files/`（约 3.4 GB），第 4 节的代码即可直接读取。
+**目标**：从 [PhysioNet](https://www.physionet.org/content/eegmmidb/1.0.0/) 下载 eegmmidb 1.0.0 全量数据。除了下方「步骤 1」的 `curl` 命令，也可以直接点击蓝色超链接，翻到网页最底部 **Files** 部分点击下载压缩包——两种方式拿到的文件完全相同，任选其一即可，不必重复下载。解压后在本地得到 `eegmmidb-1.0.0/files/`（约 3.4 GB），第 4 节的代码即可直接读取。
 
 > 更省事的做法：不必手工下载整包。执行 `python scripts/download_data.py --subjects 1 2 3`，由 MNE 按需拉到 `data/`（见 4.6）；4.2 的示例代码也直接走这条路。
 

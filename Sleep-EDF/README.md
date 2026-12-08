@@ -28,9 +28,13 @@ Sleep-EDF Expanded 是 PhysioNet 上的公开**整夜多导睡眠图（PSG）**�
 
 ## 2. 如何获取
 
-三种方式按需选一种。**v1.0.0 开放获取，无需申请权限或签署 DUA。**
+四种方式按需选一种。**v1.0.0 开放获取，无需申请权限或签署 DUA。**
 
-**A. 整包下载（推荐）**
+**A. 网页点击下载（最省事）**
+
+直接访问[数据集原网页](https://physionet.org/content/sleep-edfx/1.0.0/)，翻到页面最底部的 **Files** 部分，点击压缩包即可下载（共约 **8.1 GB**）。适合不熟悉命令行的场景，也方便先确认页面上的版本与许可信息。
+
+**B. 整包下载（命令行，推荐脚本化）**
 
 ```bash
 curl -L -C - -o sleep-edfx-1.0.0.zip \
@@ -40,14 +44,14 @@ unzip sleep-edfx-1.0.0.zip
 
 压缩包 **8,715,317,980 字节（约 8.1 GiB）**，解压后体积几乎不变（EDF 压缩率很低）。`-C -` 支持断点续传。
 
-**B. 按文件下载**（只做 SC 可省约 0.8 GB）
+**C. 按文件下载**（只做 SC 可省约 0.8 GB）
 
 ```bash
 BASE=https://physionet.org/files/sleep-edfx/1.0.0/sleep-cassette
 curl -O $BASE/SC4001E0-PSG.edf -O $BASE/SC4001EC-Hypnogram.edf
 ```
 
-**C. MNE 按需拉取**（自动下载并缓存到 `~/mne_data`）
+**D. MNE 按需拉取**（自动下载并缓存到 `~/mne_data`）
 
 ```python
 from mne.datasets.sleep_physionet import age, temazepam

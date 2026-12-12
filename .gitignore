@@ -1,4 +1,4 @@
- # Python
+# Python
 __pycache__/
 *.py[cod]
 *$py.class
@@ -40,10 +40,26 @@ Thumbs.db
 .env.*
 !.env.example
 
-# 数据集原始数据（勿入库）
-EEGMMIDB/eegmmidb-1.0.0/
-EEGMMIDB/*.zip
+# ========================================
+# EEG 数据集原始数据（禁止上传）
+# ========================================
+
+# EEGMMIDB
+/EEGMMIDB/data/
+/EEGMMIDB/eegmmidb-1.0.0/
+/EEGMMIDB/*.zip
+
+# OpenBMI
+/OpenBMI/data/
+/OpenBMI/*.zip
+
+# Sleep-EDF
+/Sleep-EDF/data/
+/Sleep-EDF/*.zip
+
+# 项目根目录下的数据
+/data/
+
+# 其他本地文件
 .workbuddy-ai/
 draft/
-
-data/

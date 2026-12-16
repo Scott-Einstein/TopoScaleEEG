@@ -157,6 +157,30 @@ def _channel_names(channels_path):
     return names or None
 
 
+def _check_bdf_size(path):
+    """Check record alignment before MNE decodes BDF annotation channels."""
+    with path.open("rb") as handle:
+        header = handle.read(256)
+        try:
+            header_size = int(header[184:192])
+            records = int(header[236:244])
+            channels = int(header[252:256])
+            # The per-channel sample counts follow 216 bytes of fields per channel.
+            handle.seek(256 + 216 * channels)
+            samples = sum(int(handle.read(8)) for _ in range(channels))
+        except ValueError as exc:
+            raise ValueError(f"BDF 文件头不完整或格式错误：{path}") from exc
+    if records == -1:  # Unknown record count is allowed by the format.
+        return
+    expected = header_size + records * samples * 3  # 24-bit samples, including annotations
+    actual = path.stat().st_size
+    if actual != expected:
+        raise ValueError(
+            f"BDF 文件大小异常：{path}，文件头预计 {expected} 字节，实际 {actual} 字节。"
+            "请核对下载文件的 SHA-256 或重新下载该记录。"
+        )
+
+
 def load_raw(run, preload=False):
     """读取一个 run 的原始连续数据，并按 channels.tsv 校正导联名。"""
     import mne
@@ -169,6 +193,7 @@ def load_raw(run, preload=False):
     path = Path(run["eeg"])
     suffix = path.suffix.lower()
     if suffix == ".bdf":
+        _check_bdf_size(path)
         raw = mne.io.read_raw_bdf(path, preload=preload, verbose="ERROR")
     elif suffix == ".edf":
         raw = mne.io.read_raw_edf(path, preload=preload, verbose="ERROR")

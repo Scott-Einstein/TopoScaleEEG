@@ -1,0 +1,102 @@
+{
+  "checkpoint": "/data7/wenyunxiang/TopoScale-EEG/TopoScaleEEG/motor_imagery/data/motor_imagery/runs/mixed_auto_v31_ea_lr_5e-5/MI-17.pt",
+  "task": "MI-17",
+  "preprocessing": {
+    "input_mode": "v2",
+    "sample_rate": 100,
+    "window_samples": 400,
+    "band_hz": [
+      1.0,
+      40.0
+    ],
+    "tmin_sec": 0.0,
+    "tmax_sec": 4.0,
+    "car": true,
+    "demean": true,
+    "filter_method": "butter4_sosfiltfilt",
+    "resample_method": "resample_poly"
+  },
+  "normalization": {
+    "median_uV": 0.0,
+    "iqr_uV": 18.52880620956421
+  },
+  "classes": [
+    "left",
+    "right"
+  ],
+  "acquisition": "train",
+  "ea": true,
+  "channels": [
+    "AF3",
+    "AF4",
+    "AF7",
+    "AF8",
+    "C1",
+    "C2",
+    "C3",
+    "C4",
+    "C5",
+    "C6",
+    "CP1",
+    "CP2",
+    "CP3",
+    "CP4",
+    "CP5",
+    "CP6",
+    "CPZ",
+    "CZ",
+    "F3",
+    "F4",
+    "F7",
+    "F8",
+    "FC1",
+    "FC2",
+    "FC3",
+    "FC4",
+    "FC5",
+    "FC6",
+    "FP1",
+    "FP2",
+    "FZ",
+    "O1",
+    "O2",
+    "OZ",
+    "P1",
+    "P2",
+    "P3",
+    "P4",
+    "P7",
+    "P8",
+    "PO3",
+    "PO4",
+    "POZ",
+    "PZ",
+    "T7",
+    "T8",
+    "TP7",
+    "TP8"
+  ],
+  "subjects": 54,
+  "runs": 108,
+  "trials": 10800,
+  "mirror_tta": false,
+  "metrics": {
+    "acc": 0.7242592592592593,
+    "ba": 0.7242592592592593,
+    "f1": 0.7238880420713775,
+    "left_recall": 0.6875925925925926,
+    "right_recall": 0.7609259259259259,
+    "subject_acc": 0.7242592592592593,
+    "cm": [
+      [
+        3713,
+        1687
+      ],
+      [
+        1291,
+        4109
+      ]
+    ],
+    "recall_gap": 0.07333333333333325
+  }
+}

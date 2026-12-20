@@ -1,6 +1,8 @@
 # TopoScale-EEG 实验报告｜自监督预训练、EEGMMIDB 左右手分类与 OpenBMI 外部验证
 
-**实验记录截至 2026 年 12 月 16 日**　·　任务为左手与右手运动想象二分类　·　主指标为平衡准确率（BA）
+> **最新结果说明**　当前文件末尾的“最新实验更新”章节根据 `pretrain/runs`、`motor_imagery/data/motor_imagery/runs` 和 `OpenBMI/outputs` 中新增的 V2、V3、V3.1、EA、镜像 TTA、学习率扫描和多随机种子结果重新整理。阅读总体结论和最新数字时，以该章节为准。本文件前面的 Legacy 章节保留为历史基线，便于追踪实验演进。
+
+**实验记录**　基于当前输出目录中已保存的实验　·　任务为左手与右手运动想象二分类　·　主指标为平衡准确率（BA）
 
 ## 摘要
 
@@ -250,7 +252,7 @@ Motor MI-04 在 10,800 个试次中将 7,525 个判为右手，左手召回率�
 
 | 环节 | 依据 |
 |---|---|
-| 编码器与预训练 | [编码器](backbone/model.py) · [预训练程序](pretrain/train.py) · [Align 配置](pretrain/runs/align/config.json) · [NoAlign 配置](pretrain/runs/no_align/config.json) |
+| 编码器与预训练 | [编码器](pretrain/model.py) · [预训练程序](pretrain/train.py) · [Align 配置](pretrain/runs/align/config.json) · [NoAlign 配置](pretrain/runs/no_align/config.json) |
 | EEGMMIDB | [数据处理](motor_imagery/mi_dataset.py) · [分类器](motor_imagery/mi_model.py) · [训练与选模](motor_imagery/mi_train.py) · [评估](motor_imagery/mi_evaluate.py) · [四组结果目录](motor_imagery/data/motor_imagery/runs/) |
 | OpenBMI | [数据读取](OpenBMI/scripts/openbmi_io.py) · [外部评估](OpenBMI/openbmi_evaluate.py) · [批量结果目录](OpenBMI/outputs/no_align_comparison/) · [汇总 CSV](OpenBMI/outputs/no_align_comparison/summary.csv) |
 
@@ -260,3 +262,232 @@ Motor MI-04 在 10,800 个试次中将 7,525 个判为右手，左手召回率�
 - **区间计算**　使用 NumPy `default_rng(2026)`，按被试编号字符串排序，分别对 17 名内部测试被试和 54 名外部被试有放回抽样 20,000 次，取 2.5% 与 97.5% 分位数。配对比较对同一被试的 ACC 差值重采样，OpenBMI 同一被试的两个 Session 合并保留。区间为描述性区间，未进行多重比较校正。
 
 所有训练与推理结果均来自已完成的实验。整理报告时只读取已有文件并复算统计量，未追加训练或模型推理。
+# 最新实验更新（2026-12-18）
+
+> 本节是本报告的最新主结论。它覆盖原报告中的 Legacy 结果，并加入 V2、V3、V3.1、EA、镜像 TTA、学习率扫描、多随机种子和 scratch 对照。原报告后续章节保留作为历史基线和诊断记录。
+
+## 最新摘要
+
+| 结果组 | EEGMMIDB 测试 BA | OpenBMI BA | 评估条件 |
+|---|---:|---:|---|
+| Legacy NoAlign-Motor，MI-04 | 86.27% | 53.53% | 宽频 4 秒，无 EA |
+| Legacy NoAlign-Mixed，MI-06 | 84.59% | 52.13% | 宽频 4 秒，无 EA |
+| V2 Mixed，MI-11 | 73.59% | 66.04% | 1–40 Hz、CAR、去均值、镜像 TTA |
+| V3 Mixed，MI-06 | 73.58% | 67.24% | 1–40 Hz、CAR、去均值、镜像 TTA |
+| V3.1 Mixed，MI-17 | 74.48% | 68.16% | 无 EA、镜像 TTA |
+| V3.1 Mixed，MI-17 + EA，encoder lr=3e-4 | 83.93% | **74.07%** | EA、镜像 TTA |
+| V3.1 Mixed，MI-17 + EA，五个随机种子 | 82.64% ± 1.56% | **73.48% ± 0.51%** | EA、镜像 TTA |
+
+这里的 V3.1 五个随机种子为 2024、2025、2026、2027、2028。平均值和标准差均直接由已经保存的五组结果计算。
+
+**当前最可靠的研究结论**是，V2/V3 输入和多目标预训练改善了跨数据集表现，目标域无标签 Euclidean Alignment、较高的 encoder 微调学习率和镜像测试时增强进一步提高了 OpenBMI 外部验证结果。单次最高外部 BA 为 74.07%，多随机种子镜像 TTA 平均 BA 为 73.48%。
+
+## A. 新增预训练版本
+
+### A.1 Legacy 权重基线
+
+| 权重 | EEGMMIDB 输入 | Sleep-EDF 输入 | 最佳轮次 | EEGMMIDB 验证 MAE | 相对基线增益 |
+|---|---|---|---:|---:|---:|
+| Align-Motor | 8–30 Hz，2 秒 | — | 98 | 5.156 µV | 62.38% |
+| Align-Mixed | 8–30 Hz，2 秒 | 宽频 4 秒 | 100 | 7.750 µV | 43.46% |
+| NoAlign-Motor | 宽频 4 秒 | — | 99 | 15.376 µV | 57.08% |
+| NoAlign-Mixed | 宽频 4 秒 | 宽频 4 秒 | 85 | 19.352 µV | 45.99% |
+
+对应目录为 pretrain/runs/align、pretrain/runs/no_align。Legacy 的重建分数与 V2/V3 的总损失定义不同，不能直接比较绝对数值。
+
+### A.2 V2 Mixed
+
+配置文件为 pretrain/runs/v2_mixed_full/config.json，权重为 pretrain/runs/v2_mixed_full/mixed/best_encoder.pt。
+
+| 项目 | 值 |
+|---|---|
+| 数据 | EEGMMIDB + Sleep-EDF |
+| 输入 | 1–40 Hz、4 秒 |
+| 预处理 | CAR、每通道去均值 |
+| 额外目标 | 局部频谱、频带回归、左右不对称 |
+| 目标权重 | spec=0.1、band=0.2、asym=0.1 |
+| 训练 | 100 轮、400 steps/epoch、batch=4、seed=42、cuda:1 |
+| 最佳轮次 | 96 |
+| EEGMMIDB 验证损失 | 0.800451 |
+| EEGMMIDB 波形 MAE | 12.314 µV |
+| EEGMMIDB 相对基线增益 | 29.03% |
+| Sleep-EDF 波形 MAE | 12.028 µV |
+| Sleep-EDF 相对基线增益 | 3.79% |
+
+### A.3 V3 Full
+
+配置文件为 pretrain/runs/v3_full/config.json，权重目录为 pretrain/runs/v3_full/mixed。
+
+V3 在 V2 目标上增加潜变量目标、一致性目标、协方差目标、Sleep-EDF 辅助目标、增强、Sleep mask、32 维 adapter 和 EMA teacher。
+
+| 项目 | 值 |
+|---|---|
+| wave weight | 0.5 |
+| latent weight | 0.5 |
+| consistency weight | 0.2 |
+| covariance weight | 0.2 |
+| sleep weight | 0.2 |
+| EMA | 0.996 到 0.9999 |
+| 最佳轮次 | 100 |
+| probe BA | 61.31% |
+| EEGMMIDB 验证损失 | 0.537771 |
+| EEGMMIDB 波形 MAE | 13.856 µV |
+| EEGMMIDB 相对基线增益 | 20.15% |
+| Sleep-EDF 波形 MAE | 11.134 µV |
+| Sleep-EDF 相对基线增益 | 10.93% |
+
+V3 的总损失低于 V2，但 V3 的目标函数增加了潜变量、一致性和协方差等项，因此总损失不能与 V2 的数值直接横向解释。V3 的波形 MAE 高于 V2，而下游和外部验证更好，说明波形重建误差不是表示质量的唯一指标。
+
+## B. EEGMMIDB 下游分类更新
+
+### B.1 输入协议
+
+| 版本 | 窗口 | 频段 | 归一化 |
+|---|---|---|---|
+| Legacy Align | [1,3) 秒 | 8–30 Hz | 中位数 −0.060，IQR 15.166 µV |
+| Legacy NoAlign | [0,4) 秒 | 宽频 | 中位数 −4.608，IQR 46.507 µV |
+| V2/V3/V3.1 | [0,4) 秒 | 1–40 Hz | 中位数 0，IQR 18.529 µV |
+
+### B.2 V2、V3 和 V3.1 主实验
+
+| 下游目录 | 预训练 | 策略范围 | 验证 winner | 验证 BA | 测试 BA |
+|---|---|---|---|---:|---:|
+| motor_imagery/data/motor_imagery/runs/mixed_auto_v2 | V2 | MI-01～MI-06 | MI-06 | 67.30% | 67.95% |
+| mixed_auto_v2_1 | V2 | MI-05～MI-13 | MI-11 | 70.90% | **73.59%** |
+| mixed_auto_v3 | V3 | MI-06、08、11、12、13 | MI-06 | 73.63% | 73.58% |
+| mixed_auto_v3_linear | V3 linear probe | MI-06、08、11、12、13 | MI-06 | 73.52% | **77.62%** |
+| mixed_auto_v3_teacher | V3 teacher | MI-06、08、11、12、13 | MI-06 | 73.53% | 73.31% |
+| mixed_auto_v31 | V3 | MI-14、15、17 | MI-17 | 73.49% | 74.48% |
+| mixed_auto_v31_ea | V3 + EA | MI-17 | MI-17 | 66.12% | 70.84% |
+| mixed_auto_v31_ea_baselines | V3 + EA | MI-06、11、12、13 | MI-13 | 70.44% | 71.89% |
+| mixed_auto_v31_ea_heads_3e-4 | V3 + EA | MI-06、08、11、13、15、17 | MI-17 | 81.01% | 83.93% |
+| mixed_auto_v31_ea_lr_4e-4 | V3 + EA | MI-17 | MI-17 | 80.23% | **84.03%** |
+
+上述 V3.1 EA 组使用 encoder lr=3e-4 或 4e-4。旧版 1e-5 学习率下，MI-17 测试 BA 只有 70.84%，说明微调学习率是重要变量。
+
+### B.3 V3.1 超参数和对照
+
+| 实验 | 关键设置 | EEGMMIDB 测试 BA |
+|---|---|---:|
+| mixed_auto_v31 | MI-17，无 EA，encoder lr=1e-5 | 74.48% |
+| mixed_auto_v31_scratch | MI-17 scratch control | 78.59% |
+| mixed_auto_v31_noea_lr_3e-4 | 无 EA，encoder lr=3e-4 | 81.30% |
+| mixed_auto_v31_l2sp | L2-SP=0.01 | 65.05% |
+| mixed_auto_v31_ls | label smoothing=0.1 | 72.00% |
+| mixed_auto_v31_ea_scratch | EA scratch control | 65.82% |
+| mixed_auto_v31_ea_lr_1e-4 | EA，encoder lr=1e-4 | 81.70% |
+| mixed_auto_v31_ea_lr_2e-4 | EA，encoder lr=2e-4 | 82.20% |
+| mixed_auto_v31_ea_lr_3e-4 | EA，encoder lr=3e-4 | 83.93% |
+| mixed_auto_v31_ea_lr_4e-4 | EA，encoder lr=4e-4 | 84.03% |
+| mixed_auto_v31_ea_lr_5e-4 | EA，encoder lr=5e-4 | 82.63% |
+
+### B.4 五随机种子
+
+五个 EA seed 均使用 V3、MI-17、encoder lr=3e-4。
+
+| 模型 | 平均测试 BA | 样本标准差 | 最小值 | 最大值 |
+|---|---:|---:|---:|---:|
+| 预训练 MI-17 | 82.64% | 1.56 个百分点 | 80.68% | 84.45% |
+| 匹配 scratch MI-17 | 71.11% | 6.78 个百分点 | 65.82% | 78.80% |
+
+预训练相对 scratch 的平均内部提升为 11.53 个百分点。由于 scratch 波动较大，后续仍需要更多随机种子和统一训练预算。
+
+## C. OpenBMI 外部验证更新
+
+### C.1 评估协议
+
+OpenBMI 使用 54 名被试、108 个 acq-train 记录和 10,800 个试次。V2/V3 输入为 100 Hz、4 秒、1–40 Hz、CAR、去均值，使用保存的源域归一化参数。
+
+- 普通推理直接计算分类 logits。
+- EA 按每条 OpenBMI 记录使用无标签 EEG 做 Euclidean Alignment，属于 transductive evaluation。
+- 镜像 TTA 交换左右电极并翻转类别方向，将原始和镜像 logits 平均。
+- EA 和镜像 TTA 均不使用 OpenBMI 标签，但改变了零样本评估协议。
+
+### C.2 Legacy NoAlign
+
+| 分类头 | NoAlign-Motor BA | NoAlign-Mixed BA |
+|---|---:|---:|
+| MI-01 | 49.82% | 49.82% |
+| MI-02 | 50.29% | 49.31% |
+| MI-03 | 50.19% | 49.61% |
+| MI-04 | 53.53% | 55.56% |
+| MI-05 | **60.19%** | **58.12%** |
+| MI-06 | 51.32% | 52.13% |
+
+Legacy 模型在 EEGMMIDB 内部测试高分，但 OpenBMI 外部性能接近机会水平。MI-05 在 OpenBMI 上优于源域验证集选出的 MI-04/MI-06。
+
+### C.3 V2 外部验证
+
+每个单元格为普通推理 / 镜像 TTA。
+
+| 分类头 | OpenBMI BA |
+|---|---:|
+| MI-05 | 65.37% / 65.19% |
+| MI-06 | 64.85% / **66.25%** |
+| MI-07 | 50.00% / 52.16% |
+| MI-08 | 66.04% / 65.67% |
+| MI-09 | 65.53% / 65.19% |
+| MI-10 | 65.54% / 65.46% |
+| MI-11 | 65.36% / 66.04% |
+| MI-12 | 60.64% / 61.96% |
+| MI-13 | 65.41% / 65.89% |
+
+V2 的最好外部 BA 从 Legacy 的 60.19% 提升到 66.25%。
+
+### C.4 V3 外部验证
+
+每个单元格为普通推理 / 镜像 TTA。
+
+| 下游分支 | MI-06 | MI-08 | MI-11 | MI-12 | MI-13 |
+|---|---:|---:|---:|---:|---:|
+| V3 full | 64.58% / 67.24% | 65.16% / 65.83% | 65.31% / 66.71% | 64.35% / 64.12% | 65.58% / 67.10% |
+| V3 linear | 64.53% / 64.98% | 65.14% / 65.16% | 63.92% / 64.59% | 60.11% / 61.94% | 64.44% / 64.35% |
+| V3 teacher | 64.87% / 66.59% | 64.81% / 65.96% | 64.54% / **67.27%** | 62.61% / 63.74% | 65.00% / 66.74% |
+
+### C.5 V3.1 EA 和分类头消融
+
+| 方案 | 普通推理 BA | 镜像 TTA BA |
+|---|---:|---:|
+| V3.1 MI-14 | 63.44% | 65.57% |
+| V3.1 MI-15 | 64.93% | 66.57% |
+| V3.1 MI-17 | 65.55% | **68.16%** |
+| V3.1 teacher MI-17 | 64.54% | 65.56% |
+| V3.1 label smoothing MI-17 | 64.87% | 68.01% |
+| V3.1 L2-SP MI-17 | 64.99% | 65.53% |
+| V3.1 scratch MI-17 | 64.35% | 65.23% |
+| V3.1 EA MI-17 | 71.12% | **72.06%** |
+
+EA 相对同一 V3.1 MI-17 普通推理提高约 5.57 个百分点。EA 使用目标域无标签记录统计量，正式报告中应单独标记为 transductive 结果。
+
+### C.6 EA 学习率扫描
+
+| encoder lr | 普通推理 BA | 镜像 TTA BA |
+|---:|---:|---:|
+| 3e-5 | 72.53% | 73.11% |
+| 5e-5 | 72.43% | 73.08% |
+| 1e-4 | 71.57% | 72.13% |
+| 2e-4 | 73.01% | 73.81% |
+| 3e-4 | 73.54% | **74.07%** |
+| 4e-4 | 72.34% | 72.84% |
+| 5e-4 | 73.61% | 74.06% |
+
+3e-4 和 5e-4 的最高结果几乎相同，当前数据不足以声称某个学习率显著优于另一个学习率。
+
+### C.7 多随机种子外部结果
+
+| 模型 | 普通推理 | 镜像 TTA |
+|---|---:|---:|
+| V3 预训练 MI-17，五 seed | 72.94% ± 0.60% | **73.48% ± 0.51%** |
+| 匹配 scratch MI-17，五 seed | 69.08% ± 0.64% | 70.35% ± 0.53% |
+
+预训练相对 scratch 的平均外部提升为 3.86 个百分点（普通推理）和 3.13 个百分点（镜像 TTA）。
+
+## D. 现阶段结论
+
+1. V2/V3 的 1–40 Hz、CAR、去均值和频带/侧化目标显著优于 Legacy 宽频方案的跨数据集泛化。
+2. V3.1 的 MI-17 协方差融合在内部和外部结果中均处于较高水平，但在 EA 多头比较中 MI-17 与 MI-11 的差异很小。
+3. EA 是目前最明显的外部性能提升因素之一，但它利用了目标域无标签分布，必须与严格 source-only 结果分开。
+4. 镜像 TTA 平均带来约 0–1 个百分点提升。它适合作为无标签推理增强，但不应与普通推理混合报告。
+5. 五随机种子结果支持 V3 预训练相对匹配 scratch 有平均收益。这个结论比单次最高分更可靠。
+6. 旧版 NoAlign 在 EEGMMIDB 上的 84%～86% BA 不能直接说明跨数据集表征有效。此前低频消融显示，旧模型依赖 EEGMMIDB 特有的慢变化信号。
+7. 当前版本仍同时改变了预训练目标、输入预处理、下游分类头、微调学习率、EA 和 TTA。正式论文应使用相同输入、相同 MI-17 头、相同学习率和相同评估协议做预训练权重对照。

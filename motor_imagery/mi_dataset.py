@@ -2,7 +2,10 @@
 import argparse
 import csv
 import hashlib
+import json
+import re
 import sys
+from fractions import Fraction
 from pathlib import Path
 from tempfile import NamedTemporaryFile
 
@@ -13,7 +16,7 @@ PROJECT = HERE.parent
 DATA = PROJECT / 'EEGMMIDB' / 'data'
 ARTIFACTS = PROJECT / 'data' / 'motor_imagery'
 CACHE_ROOT = ARTIFACTS / 'cache'
-DEFAULT_WEIGHTS = PROJECT / 'pretrain' / 'runs' / 'no_align' / 'motor' / 'best_encoder.pt'
+DEFAULT_WEIGHTS = PROJECT / 'pretrain' / 'runs' / 'v3_full' / 'mixed' / 'best_encoder.pt'
 INPUT_MODES = ('auto', 'broadband', 'mi')
 OPENBMI = PROJECT / 'OpenBMI' / 'data' / 'nm000338'
 SPLIT = PROJECT / 'split' / 'motor_split.csv'
@@ -26,27 +29,111 @@ PREPROCESSING = {
 }
 
 
+def euclidean_align(windows):
+    """Whiten one normalized recording, retaining its mean channel power."""
+    values = np.asarray(windows, dtype=np.float64)
+    if values.ndim != 3 or min(values.shape) < 1 or not np.isfinite(values).all():
+        raise ValueError('EA requires finite trials with shape [trials, channels, samples]')
+    centered = values - values.mean(axis=-1, keepdims=True)
+    covariance = (centered @ centered.transpose(0, 2, 1)).mean(axis=0) / values.shape[-1]
+    power = np.trace(covariance) / len(covariance)
+    if power < 1e-12:
+        return centered.astype(np.float32)
+    eigenvalues, vectors = np.linalg.eigh(covariance / power)
+    gains = (.95 * eigenvalues.clip(min=0.) + .05) ** -.5
+    transform = (vectors * gains) @ vectors.T
+    return (transform @ centered).astype(np.float32)
+
+
+def align_records(windows, records):
+    records = np.asarray(records)
+    if records.shape != (len(windows),):
+        raise ValueError('Each trial needs one recording ID')
+    aligned = np.empty_like(windows, dtype=np.float32)
+    for record in np.unique(records):
+        selected = records == record
+        aligned[selected] = euclidean_align(windows[selected])
+    return aligned
+
+
+def mirror_indices(names):
+    """Pair odd/even 10-10 labels. Midline and unpaired external channels stay fixed."""
+    labels = [name.strip().upper().rstrip('.') for name in names]
+    index = {label: position for position, label in enumerate(labels)}
+    if len(index) != len(labels):
+        raise ValueError('Duplicate channel names in mirror layout')
+    order = list(range(len(labels)))
+    for label, position in index.items():
+        match = re.fullmatch(r'([A-Z]+)([0-9]+)', label)
+        if match:
+            prefix, number = match.groups()
+            side = int(number)
+            partner = side + 1 if side % 2 else side - 1
+            order[position] = index.get(f'{prefix}{partner}', position)
+    if not any(position != other for position, other in enumerate(order)):
+        raise ValueError('No symmetric electrode pairs found')
+    return order
+
+
 def infer_mode(stats):
+    if any(key in stats for key in ('filter_method', 'car', 'demean')):
+        return 'v2'
     for name, config in PREPROCESSING.items():
         if (stats.get('window_samples') == config['window_samples']
                 and stats.get('band_hz') == config['band_hz']):
             return name
+    if stats.get('window_samples') in (200, 400) and stats.get('band_hz') is not None:
+        return 'v2'
     return None
 
 
 def resolve_preprocessing(requested, stats):
     mode = infer_mode(stats) if requested == 'auto' else requested
+    if mode == 'v2':
+        samples = stats.get('window_samples')
+        if samples not in (200, 400):
+            raise ValueError(f'Expected 200 or 400 samples at 100 Hz, received {samples}')
+        band = stats.get('band_hz')
+        if band is not None:
+            band = list(map(float, band))
+            if len(band) != 2 or not 0 < band[0] < band[1] < 50:
+                raise ValueError(f'Invalid checkpoint band_hz: {band}')
+        method = 'butter4_sosfiltfilt' if band else 'none'
+        if stats.get('filter_method', method) != method:
+            raise ValueError(f"Incompatible filter_method: {stats['filter_method']} for band {band}")
+        start = 0.0 if samples == 400 else 1.0
+        return dict(input_mode=mode, sample_rate=100, window_samples=int(samples),
+                    band_hz=band, tmin_sec=start, tmax_sec=start + samples / 100,
+                    car=bool(stats.get('car', False)), demean=bool(stats.get('demean', False)),
+                    filter_method=method, resample_method='resample_poly')
     if mode not in PREPROCESSING:
-        raise ValueError('Unsupported motor window/band. Specify --input-mode broadband or mi.')
+        raise ValueError(f"Unsupported motor settings: mode={mode}, samples={stats.get('window_samples')}, "
+                         f"band={stats.get('band_hz')}")
     return dict(PREPROCESSING[mode], input_mode=mode)
 
 
-def cache_for_mode(mode):
+def cache_for_mode(mode, config=None):
+    if mode == 'v2':
+        if not config:
+            raise ValueError('V2 cache requires resolved checkpoint settings')
+        digest = hashlib.sha256(json.dumps(config, sort_keys=True).encode()).hexdigest()[:16]
+        return CACHE_ROOT / f"mi_uv_v2_{config['window_samples']}_{digest}.npz"
     config = PREPROCESSING[mode]
     return CACHE_ROOT / f"mi_uv_{mode}_{config['window_samples']}.npz"
 
 
 def process_signal(raw, config):
+    if config['input_mode'] == 'v2':
+        from scipy.signal import butter, resample_poly, sosfiltfilt
+        ratio = Fraction(config['sample_rate']) / Fraction(str(raw.info['sfreq']))
+        uv = resample_poly(raw.get_data(units='uV').astype(np.float32),
+                           ratio.numerator, ratio.denominator, axis=-1)
+        if config['band_hz'] is not None:
+            sos = butter(4, config['band_hz'], btype='bandpass', fs=config['sample_rate'], output='sos')
+            uv = sosfiltfilt(sos, uv, axis=-1).astype(np.float32)
+        if config['car']:
+            uv -= uv.mean(axis=0, keepdims=True)
+        return uv
     raw.resample(config['sample_rate'], verbose='ERROR')
     if config['band_hz'] is not None:
         raw.filter(*config['band_hz'], verbose='ERROR')
@@ -71,7 +158,10 @@ def trial_windows(uv, onsets, durations, labels, config, record):
         trial = uv[:, begin:end]
         if not np.isfinite(trial).all():
             raise ValueError(f'Invalid EEG in {record} at sample {begin}')
-        yield trial.astype(np.float32), label
+        trial = trial.astype(np.float32)
+        if config.get('demean'):
+            trial -= trial.mean(axis=-1, keepdims=True)
+        yield trial, label
 
 
 def read_groups():
@@ -87,11 +177,11 @@ def read_groups():
     return groups
 
 
-def build_cache(data_dir, cache, input_mode='mi'):
+def build_cache(data_dir, cache, input_mode='mi', preprocessing=None):
     import mne
 
     mne.set_log_level('ERROR')
-    preprocessing = resolve_preprocessing(input_mode, {})
+    preprocessing = preprocessing or resolve_preprocessing(input_mode, {})
     total = 0
     groups = read_groups()
     manifest = Path(mne.__file__).parent / 'data' / 'eegbci_checksums.txt'
@@ -129,12 +219,10 @@ def build_cache(data_dir, cache, input_mode='mi'):
         raise ValueError('No complete EEGMMIDB trials')
     cache.parent.mkdir(parents=True, exist_ok=True)
     with NamedTemporaryFile(dir=cache.parent, delete=False) as tmp:
+        metadata = dict(preprocessing, band_hz=np.asarray(preprocessing['band_hz'] or [], dtype=np.float64))
         np.savez(tmp, uv=np.stack(trials), y=np.asarray(targets, dtype=np.int64),
                  r=records, channels=names, source=str(data_dir.resolve()),
-                 input_mode=input_mode, sample_rate=preprocessing['sample_rate'],
-                 window_samples=preprocessing['window_samples'],
-                 band_hz=np.asarray(preprocessing['band_hz'] or [], dtype=np.float32),
-                 tmin_sec=preprocessing['tmin_sec'], tmax_sec=preprocessing['tmax_sec'],
+                 **metadata,
                  checked_records=sorted(f'{s}R{j:02}' for s in groups for j in (4, 8, 12)))
     Path(tmp.name).replace(cache)
     print(f'Cached {len(trials)} trials in {cache}')
@@ -151,9 +239,10 @@ def normalize(x, stats):
 def load_trials(data_dir, cache, stats, input_mode='auto', normalization=None):
     config = resolve_preprocessing(input_mode, stats)
     mode = config['input_mode']
-    cache = cache or cache_for_mode(mode)
+    cache = cache or cache_for_mode(mode, config)
     if not cache.exists():
-        build_cache(data_dir, cache, mode)
+        print(f'Building {cache} with {config}', flush=True)
+        build_cache(data_dir, cache, mode, config)
     groups = read_groups()
     expected = {f'{s}R{j:02}' for s in groups for j in (4, 8, 12)}
     with np.load(cache) as data:
@@ -199,8 +288,24 @@ def load_trials(data_dir, cache, stats, input_mode='auto', normalization=None):
     return normalize(x, norm), y, s, g, r, dict(preprocess=config, normalization=norm)
 
 
+def stratified_subset(labels, subjects, training, fraction, seed):
+    if not 0 < fraction <= 1:
+        raise ValueError('Training fraction must be in (0, 1]')
+    if fraction == 1:
+        return training.copy()
+    selection = np.zeros_like(training)
+    generator = np.random.default_rng(seed)
+    for subject in np.unique(subjects[training]):
+        for label in (0, 1):
+            candidates = np.flatnonzero(training & (subjects == subject) & (labels == label))
+            if candidates.size:
+                count = max(1, round(candidates.size * fraction))
+                selection[generator.permutation(candidates)[:count]] = True
+    return selection
+
+
 def openbmi_trials(root, stats, input_mode='auto', normalization=None):
-    """MI-07. Yield one offline run at a time, ordered by shared electrode names."""
+    """Yield one offline run at a time, ordered by shared electrode names."""
     sys.path.insert(0, str(PROJECT))
     from OpenBMI.scripts.openbmi_io import CLASSES, find_runs, load_raw
 
@@ -248,15 +353,17 @@ if __name__ == '__main__':
     parser.add_argument('--input-mode', choices=INPUT_MODES, default='auto')
     parser.add_argument('--pretrained', type=Path, default=DEFAULT_WEIGHTS)
     args = parser.parse_args()
-    mode = args.input_mode
-    if mode == 'auto':
+    stats = {}
+    if args.input_mode == 'auto':
         from mi_model import load_pretrained
         stats = load_pretrained(args.pretrained)['domains']['motor']
-        mode = resolve_preprocessing(mode, stats)['input_mode']
-    cache = args.cache or cache_for_mode(mode)
+    config = resolve_preprocessing(args.input_mode, stats)
+    mode = config['input_mode']
+    cache = args.cache or cache_for_mode(mode, config)
     if cache.exists():
         with np.load(cache) as data:
-            cached = data['input_mode'].item() if 'input_mode' in data else None
-            if cached != mode or data['source'].item() != str(args.data_dir.resolve()):
+            compatible = all(key in data and data[key].tolist() == ([] if value is None else value)
+                             for key, value in config.items())
+            if not compatible or data['source'].item() != str(args.data_dir.resolve()):
                 parser.error(f'Refusing to overwrite incompatible cache {cache}')
-    build_cache(args.data_dir, cache, mode)
+    build_cache(args.data_dir, cache, mode, config)

@@ -1,6 +1,7 @@
-"""Evaluate a saved MI classifier on EEGMMIDB or OpenBMI (MI-07)."""
+"""Evaluate a saved MI classifier on EEGMMIDB or OpenBMI."""
 import argparse
 import csv
+from collections import Counter
 import json
 from pathlib import Path
 import sys
@@ -9,7 +10,7 @@ import numpy as np
 import torch
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from mi_dataset import DATA, INPUT_MODES, OPENBMI, load_trials, openbmi_trials, resolve_preprocessing
+from mi_dataset import DATA, INPUT_MODES, OPENBMI, align_records, euclidean_align, load_trials, openbmi_trials, resolve_preprocessing, mirror_indices
 from mi_model import restore_model
 
 
@@ -21,6 +22,7 @@ def metrics(y, pred, subjects):
     per_subject = [correct[subjects == s].mean() for s in np.unique(subjects)]
     return dict(acc=float(correct.mean()), ba=float((cm.diagonal() / cm.sum(1)).mean()),
                 f1=float((2 * cm.diagonal() / (cm.sum(1) + cm.sum(0))).mean()),
+                left_recall=float(cm[0,0]/cm[0].sum()), right_recall=float(cm[1,1]/cm[1].sum()),
                 subject_acc=float(np.mean(per_subject)), cm=cm.tolist())
 
 
@@ -30,20 +32,32 @@ def autocast(device):
 
 
 @torch.no_grad()
-def predict(net, x, batch):
+def predict(net, x, batch, mirror=None):
     net.eval()
     with autocast(x.device):
-        return torch.cat([net(a).float() for a in x.split(batch)])
+        results = []
+        for inputs in x.split(batch):
+            logits = net(inputs).float()
+            if mirror is not None:
+                opposite = net(inputs.index_select(1, mirror)).float().flip(-1)
+                logits = torch.logaddexp(logits.log_softmax(-1), opposite.log_softmax(-1)) - np.log(2.)
+            results.append(logits)
+        return torch.cat(results)
 
 
 def write_results(out, logits, y, subjects, records):
     out.mkdir(parents=True, exist_ok=True)
     pred = logits.argmax(1).numpy()
     scores = metrics(y, pred, subjects)
+    scores['recall_gap'] = abs(scores['left_recall'] - scores['right_recall'])
     with (out / 'predictions.csv').open('w', newline='') as f:
         writer = csv.writer(f)
-        writer.writerow(['record', 'label', 'prediction', 'p_right'])
-        writer.writerows(zip(records, y, pred, logits.softmax(1)[:, 1].numpy()))
+        writer.writerow(['record', 'label', 'prediction', 'p_right', 'subject', 'trial_index'])
+        counts = Counter()
+        probabilities = logits.softmax(1)[:, 1].numpy()
+        for record, label, decision, probability, subject in zip(records, y, pred, probabilities, subjects):
+            writer.writerow([record, label, decision, probability, subject, counts[record]])
+            counts[record] += 1
     correct = y == pred
     with (out / 'subjects.csv').open('w', newline='') as f:
         writer = csv.writer(f)
@@ -56,24 +70,30 @@ def write_results(out, logits, y, subjects, records):
     return scores
 
 
-def evaluate_test(model, trials, device, batch, out):
+def evaluate_test(model, trials, device, batch, out, mirror=None):
     x, y, subjects, split, records, _ = trials
     test = split == 'test'
-    logits = predict(model, torch.from_numpy(x[test]).to(device), batch).cpu()
+    logits = predict(model, torch.from_numpy(x[test]).to(device), batch, mirror).cpu()
     return write_results(out, logits, y[test], subjects[test], records[test])
 
 
-def evaluate_openbmi(model, stats, root, device, batch, out, mode, normalization):
+def evaluate_openbmi(model, stats, root, device, batch, out, mode, normalization, mirror_tta=False, ea=False):
+    mirror = None
     logits, labels, subjects, records = [], [], [], []
     layout = None
     for x, y, subj, rec, shared in openbmi_trials(root, stats, mode, normalization):
         if layout is None:
             layout = shared
             model.use_shared_channels(shared)
+            if mirror_tta:
+                names = [stats['channels'][index] for index in shared]
+                mirror = torch.tensor(mirror_indices(names), device=device)
             print(f'OpenBMI: {len(shared)} shared EEG channels')
         elif layout != shared:
             raise ValueError(f'Inconsistent OpenBMI layout in {rec}')
-        logits.append(predict(model, torch.from_numpy(x).to(device), batch).cpu())
+        if ea:
+            x = euclidean_align(x)
+        logits.append(predict(model, torch.from_numpy(x).to(device), batch, mirror).cpu())
         labels.append(y)
         subjects.extend([subj] * len(y))
         records.extend([rec] * len(y))
@@ -89,7 +109,7 @@ def evaluation_input(saved, requested='auto'):
     else:
         config = meta['preprocess']
         mode = config['input_mode']
-        if config != resolve_preprocessing(mode, {}):
+        if config != resolve_preprocessing(mode, saved['domains']['motor']):
             raise ValueError('Unsupported saved preprocessing settings')
         norm = meta['normalization']
     if requested not in ('auto', mode):
@@ -108,6 +128,7 @@ def main():
     parser.add_argument('--out-dir', type=Path)
     parser.add_argument('--device', default='cuda:0')
     parser.add_argument('--batch-size', type=int, default=64)
+    parser.add_argument('--mirror-tta', action='store_true', help='Average original and label-reversed mirror probabilities')
     args = parser.parse_args()
     if args.batch_size < 1:
         parser.error('--batch-size must be positive')
@@ -119,12 +140,21 @@ def main():
     stats = saved['domains']['motor']
     mode, norm = evaluation_input(saved, args.input_mode)
     print(f'Input: {mode}, normalization={norm}')
-    out = args.out_dir or args.checkpoint.parent / f'{args.checkpoint.stem}_{args.dataset}'
+    suffix = '_mirror_tta' if args.mirror_tta else ''
+    out = args.out_dir or args.checkpoint.parent / f'{args.checkpoint.stem}_{args.dataset}{suffix}'
+    ea = saved.get('ea', False)
+    print(f'Mirror TTA: {args.mirror_tta}, recording EA: {ea}')
     if args.dataset == 'openbmi':
-        evaluate_openbmi(model, stats, args.data_dir or OPENBMI, device, args.batch_size, out, mode, norm)
+        evaluate_openbmi(model, stats, args.data_dir or OPENBMI, device, args.batch_size, out, mode, norm, args.mirror_tta, ea)
     else:
         trials = load_trials(args.data_dir or DATA, args.cache, stats, mode, norm)
-        evaluate_test(model, trials, device, args.batch_size, out)
+        if ea:
+            trials = (align_records(trials[0], trials[4]), *trials[1:])
+        mirror = torch.tensor(mirror_indices(stats['channels']), device=device) if args.mirror_tta else None
+        evaluate_test(model, trials, device, args.batch_size, out, mirror)
+    metadata = dict(checkpoint=str(args.checkpoint.resolve()), ea=ea, mirror_tta=args.mirror_tta,
+                    dataset=args.dataset, classes=['left', 'right'])
+    (out / 'metadata.json').write_text(json.dumps(metadata, indent=2))
 
 
 if __name__ == '__main__':

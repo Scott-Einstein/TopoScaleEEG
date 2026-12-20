@@ -1,0 +1,23 @@
+{
+  "data": "/data7/wenyunxiang/TopoScale-EEG/TopoScaleEEG/EEGMMIDB/data",
+  "sleep": "/data7/wenyunxiang/TopoScale-EEG/TopoScaleEEG/Sleep-EDF/data/sleep-cassette",
+  "out": "runs/no_align",
+  "split": "/data7/wenyunxiang/TopoScale-EEG/TopoScaleEEG/split/motor_split.csv",
+  "sleep_split": "/data7/wenyunxiang/TopoScale-EEG/TopoScaleEEG/split/sleep_split.csv",
+  "datasets": [
+    "motor",
+    "mixed"
+  ],
+  "coords": null,
+  "no_topology": false,
+  "align_mi": false,
+  "steps": 400,
+  "epochs": 100,
+  "batch": 4,
+  "val_per_subject": 16,
+  "log_every": 10,
+  "seed": 42,
+  "lr": 0.0003,
+  "device": "cuda:1",
+  "check": false
+}

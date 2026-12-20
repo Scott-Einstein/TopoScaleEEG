@@ -1,0 +1,920 @@
+[
+  {
+    "subject": "SC400",
+    "run": "1",
+    "path": "/data7/wenyunxiang/TopoScale-EEG/TopoScaleEEG/Sleep-EDF/data/sleep-cassette/SC4001E0-PSG.edf",
+    "windows": 19875
+  },
+  {
+    "subject": "SC400",
+    "run": "2",
+    "path": "/data7/wenyunxiang/TopoScale-EEG/TopoScaleEEG/Sleep-EDF/data/sleep-cassette/SC4002E0-PSG.edf",
+    "windows": 21225
+  },
+  {
+    "subject": "SC401",
+    "run": "1",
+    "path": "/data7/wenyunxiang/TopoScale-EEG/TopoScaleEEG/Sleep-EDF/data/sleep-cassette/SC4011E0-PSG.edf",
+    "windows": 21015
+  },
+  {
+    "subject": "SC401",
+    "run": "2",
+    "path": "/data7/wenyunxiang/TopoScale-EEG/TopoScaleEEG/Sleep-EDF/data/sleep-cassette/SC4012E0-PSG.edf",
+    "windows": 21375
+  },
+  {
+    "subject": "SC402",
+    "run": "1",
+    "path": "/data7/wenyunxiang/TopoScale-EEG/TopoScaleEEG/Sleep-EDF/data/sleep-cassette/SC4021E0-PSG.edf",
+    "windows": 21030
+  },
+  {
+    "subject": "SC402",
+    "run": "2",
+    "path": "/data7/wenyunxiang/TopoScale-EEG/TopoScaleEEG/Sleep-EDF/data/sleep-cassette/SC4022E0-PSG.edf",
+    "windows": 20670
+  },
+  {
+    "subject": "SC403",
+    "run": "1",
+    "path": "/data7/wenyunxiang/TopoScale-EEG/TopoScaleEEG/Sleep-EDF/data/sleep-cassette/SC4031E0-PSG.edf",
+    "windows": 21150
+  },
+  {
+    "subject": "SC403",
+    "run": "2",
+    "path": "/data7/wenyunxiang/TopoScale-EEG/TopoScaleEEG/Sleep-EDF/data/sleep-cassette/SC4032E0-PSG.edf",
+    "windows": 20490
+  },
+  {
+    "subject": "SC404",
+    "run": "1",
+    "path": "/data7/wenyunxiang/TopoScale-EEG/TopoScaleEEG/Sleep-EDF/data/sleep-cassette/SC4041E0-PSG.edf",
+    "windows": 19275
+  },
+  {
+    "subject": "SC404",
+    "run": "2",
+    "path": "/data7/wenyunxiang/TopoScale-EEG/TopoScaleEEG/Sleep-EDF/data/sleep-cassette/SC4042E0-PSG.edf",
+    "windows": 20940
+  },
+  {
+    "subject": "SC405",
+    "run": "1",
+    "path": "/data7/wenyunxiang/TopoScale-EEG/TopoScaleEEG/Sleep-EDF/data/sleep-cassette/SC4051E0-PSG.edf",
+    "windows": 20415
+  },
+  {
+    "subject": "SC405",
+    "run": "2",
+    "path": "/data7/wenyunxiang/TopoScale-EEG/TopoScaleEEG/Sleep-EDF/data/sleep-cassette/SC4052E0-PSG.edf",
+    "windows": 21045
+  },
+  {
+    "subject": "SC406",
+    "run": "1",
+    "path": "/data7/wenyunxiang/TopoScale-EEG/TopoScaleEEG/Sleep-EDF/data/sleep-cassette/SC4061E0-PSG.edf",
+    "windows": 20775
+  },
+  {
+    "subject": "SC406",
+    "run": "2",
+    "path": "/data7/wenyunxiang/TopoScale-EEG/TopoScaleEEG/Sleep-EDF/data/sleep-cassette/SC4062E0-PSG.edf",
+    "windows": 21225
+  },
+  {
+    "subject": "SC407",
+    "run": "1",
+    "path": "/data7/wenyunxiang/TopoScale-EEG/TopoScaleEEG/Sleep-EDF/data/sleep-cassette/SC4071E0-PSG.edf",
+    "windows": 21075
+  },
+  {
+    "subject": "SC407",
+    "run": "2",
+    "path": "/data7/wenyunxiang/TopoScale-EEG/TopoScaleEEG/Sleep-EDF/data/sleep-cassette/SC4072E0-PSG.edf",
+    "windows": 20775
+  },
+  {
+    "subject": "SC408",
+    "run": "1",
+    "path": "/data7/wenyunxiang/TopoScale-EEG/TopoScaleEEG/Sleep-EDF/data/sleep-cassette/SC4081E0-PSG.edf",
+    "windows": 20970
+  },
+  {
+    "subject": "SC408",
+    "run": "2",
+    "path": "/data7/wenyunxiang/TopoScale-EEG/TopoScaleEEG/Sleep-EDF/data/sleep-cassette/SC4082E0-PSG.edf",
+    "windows": 19755
+  },
+  {
+    "subject": "SC409",
+    "run": "1",
+    "path": "/data7/wenyunxiang/TopoScale-EEG/TopoScaleEEG/Sleep-EDF/data/sleep-cassette/SC4091E0-PSG.edf",
+    "windows": 20490
+  },
+  {
+    "subject": "SC409",
+    "run": "2",
+    "path": "/data7/wenyunxiang/TopoScale-EEG/TopoScaleEEG/Sleep-EDF/data/sleep-cassette/SC4092E0-PSG.edf",
+    "windows": 21435
+  },
+  {
+    "subject": "SC410",
+    "run": "1",
+    "path": "/data7/wenyunxiang/TopoScale-EEG/TopoScaleEEG/Sleep-EDF/data/sleep-cassette/SC4101E0-PSG.edf",
+    "windows": 20400
+  },
+  {
+    "subject": "SC410",
+    "run": "2",
+    "path": "/data7/wenyunxiang/TopoScale-EEG/TopoScaleEEG/Sleep-EDF/data/sleep-cassette/SC4102E0-PSG.edf",
+    "windows": 21435
+  },
+  {
+    "subject": "SC411",
+    "run": "1",
+    "path": "/data7/wenyunxiang/TopoScale-EEG/TopoScaleEEG/Sleep-EDF/data/sleep-cassette/SC4111E0-PSG.edf",
+    "windows": 19815
+  },
+  {
+    "subject": "SC411",
+    "run": "2",
+    "path": "/data7/wenyunxiang/TopoScale-EEG/TopoScaleEEG/Sleep-EDF/data/sleep-cassette/SC4112E0-PSG.edf",
+    "windows": 20850
+  },
+  {
+    "subject": "SC412",
+    "run": "1",
+    "path": "/data7/wenyunxiang/TopoScale-EEG/TopoScaleEEG/Sleep-EDF/data/sleep-cassette/SC4121E0-PSG.edf",
+    "windows": 20895
+  },
+  {
+    "subject": "SC412",
+    "run": "2",
+    "path": "/data7/wenyunxiang/TopoScale-EEG/TopoScaleEEG/Sleep-EDF/data/sleep-cassette/SC4122E0-PSG.edf",
+    "windows": 19545
+  },
+  {
+    "subject": "SC413",
+    "run": "1",
+    "path": "/data7/wenyunxiang/TopoScale-EEG/TopoScaleEEG/Sleep-EDF/data/sleep-cassette/SC4131E0-PSG.edf",
+    "windows": 21105
+  },
+  {
+    "subject": "SC414",
+    "run": "1",
+    "path": "/data7/wenyunxiang/TopoScale-EEG/TopoScaleEEG/Sleep-EDF/data/sleep-cassette/SC4141E0-PSG.edf",
+    "windows": 20670
+  },
+  {
+    "subject": "SC414",
+    "run": "2",
+    "path": "/data7/wenyunxiang/TopoScale-EEG/TopoScaleEEG/Sleep-EDF/data/sleep-cassette/SC4142E0-PSG.edf",
+    "windows": 20805
+  },
+  {
+    "subject": "SC415",
+    "run": "1",
+    "path": "/data7/wenyunxiang/TopoScale-EEG/TopoScaleEEG/Sleep-EDF/data/sleep-cassette/SC4151E0-PSG.edf",
+    "windows": 19650
+  },
+  {
+    "subject": "SC415",
+    "run": "2",
+    "path": "/data7/wenyunxiang/TopoScale-EEG/TopoScaleEEG/Sleep-EDF/data/sleep-cassette/SC4152E0-PSG.edf",
+    "windows": 21480
+  },
+  {
+    "subject": "SC416",
+    "run": "1",
+    "path": "/data7/wenyunxiang/TopoScale-EEG/TopoScaleEEG/Sleep-EDF/data/sleep-cassette/SC4161E0-PSG.edf",
+    "windows": 19695
+  },
+  {
+    "subject": "SC416",
+    "run": "2",
+    "path": "/data7/wenyunxiang/TopoScale-EEG/TopoScaleEEG/Sleep-EDF/data/sleep-cassette/SC4162E0-PSG.edf",
+    "windows": 20640
+  },
+  {
+    "subject": "SC417",
+    "run": "1",
+    "path": "/data7/wenyunxiang/TopoScale-EEG/TopoScaleEEG/Sleep-EDF/data/sleep-cassette/SC4171E0-PSG.edf",
+    "windows": 20565
+  },
+  {
+    "subject": "SC417",
+    "run": "2",
+    "path": "/data7/wenyunxiang/TopoScale-EEG/TopoScaleEEG/Sleep-EDF/data/sleep-cassette/SC4172E0-PSG.edf",
+    "windows": 20430
+  },
+  {
+    "subject": "SC418",
+    "run": "1",
+    "path": "/data7/wenyunxiang/TopoScale-EEG/TopoScaleEEG/Sleep-EDF/data/sleep-cassette/SC4181E0-PSG.edf",
+    "windows": 20670
+  },
+  {
+    "subject": "SC418",
+    "run": "2",
+    "path": "/data7/wenyunxiang/TopoScale-EEG/TopoScaleEEG/Sleep-EDF/data/sleep-cassette/SC4182E0-PSG.edf",
+    "windows": 21315
+  },
+  {
+    "subject": "SC419",
+    "run": "1",
+    "path": "/data7/wenyunxiang/TopoScale-EEG/TopoScaleEEG/Sleep-EDF/data/sleep-cassette/SC4191E0-PSG.edf",
+    "windows": 20805
+  },
+  {
+    "subject": "SC419",
+    "run": "2",
+    "path": "/data7/wenyunxiang/TopoScale-EEG/TopoScaleEEG/Sleep-EDF/data/sleep-cassette/SC4192E0-PSG.edf",
+    "windows": 19575
+  },
+  {
+    "subject": "SC420",
+    "run": "1",
+    "path": "/data7/wenyunxiang/TopoScale-EEG/TopoScaleEEG/Sleep-EDF/data/sleep-cassette/SC4201E0-PSG.edf",
+    "windows": 21030
+  },
+  {
+    "subject": "SC420",
+    "run": "2",
+    "path": "/data7/wenyunxiang/TopoScale-EEG/TopoScaleEEG/Sleep-EDF/data/sleep-cassette/SC4202E0-PSG.edf",
+    "windows": 20025
+  },
+  {
+    "subject": "SC421",
+    "run": "1",
+    "path": "/data7/wenyunxiang/TopoScale-EEG/TopoScaleEEG/Sleep-EDF/data/sleep-cassette/SC4211E0-PSG.edf",
+    "windows": 21075
+  },
+  {
+    "subject": "SC421",
+    "run": "2",
+    "path": "/data7/wenyunxiang/TopoScale-EEG/TopoScaleEEG/Sleep-EDF/data/sleep-cassette/SC4212E0-PSG.edf",
+    "windows": 20205
+  },
+  {
+    "subject": "SC422",
+    "run": "1",
+    "path": "/data7/wenyunxiang/TopoScale-EEG/TopoScaleEEG/Sleep-EDF/data/sleep-cassette/SC4221E0-PSG.edf",
+    "windows": 20250
+  },
+  {
+    "subject": "SC422",
+    "run": "2",
+    "path": "/data7/wenyunxiang/TopoScale-EEG/TopoScaleEEG/Sleep-EDF/data/sleep-cassette/SC4222E0-PSG.edf",
+    "windows": 20700
+  },
+  {
+    "subject": "SC423",
+    "run": "1",
+    "path": "/data7/wenyunxiang/TopoScale-EEG/TopoScaleEEG/Sleep-EDF/data/sleep-cassette/SC4231E0-PSG.edf",
+    "windows": 20595
+  },
+  {
+    "subject": "SC423",
+    "run": "2",
+    "path": "/data7/wenyunxiang/TopoScale-EEG/TopoScaleEEG/Sleep-EDF/data/sleep-cassette/SC4232E0-PSG.edf",
+    "windows": 19800
+  },
+  {
+    "subject": "SC424",
+    "run": "1",
+    "path": "/data7/wenyunxiang/TopoScale-EEG/TopoScaleEEG/Sleep-EDF/data/sleep-cassette/SC4241E0-PSG.edf",
+    "windows": 20265
+  },
+  {
+    "subject": "SC424",
+    "run": "2",
+    "path": "/data7/wenyunxiang/TopoScale-EEG/TopoScaleEEG/Sleep-EDF/data/sleep-cassette/SC4242E0-PSG.edf",
+    "windows": 20325
+  },
+  {
+    "subject": "SC425",
+    "run": "1",
+    "path": "/data7/wenyunxiang/TopoScale-EEG/TopoScaleEEG/Sleep-EDF/data/sleep-cassette/SC4251E0-PSG.edf",
+    "windows": 20700
+  },
+  {
+    "subject": "SC425",
+    "run": "2",
+    "path": "/data7/wenyunxiang/TopoScale-EEG/TopoScaleEEG/Sleep-EDF/data/sleep-cassette/SC4252E0-PSG.edf",
+    "windows": 19995
+  },
+  {
+    "subject": "SC426",
+    "run": "1",
+    "path": "/data7/wenyunxiang/TopoScale-EEG/TopoScaleEEG/Sleep-EDF/data/sleep-cassette/SC4261F0-PSG.edf",
+    "windows": 21000
+  },
+  {
+    "subject": "SC426",
+    "run": "2",
+    "path": "/data7/wenyunxiang/TopoScale-EEG/TopoScaleEEG/Sleep-EDF/data/sleep-cassette/SC4262F0-PSG.edf",
+    "windows": 20400
+  },
+  {
+    "subject": "SC427",
+    "run": "1",
+    "path": "/data7/wenyunxiang/TopoScale-EEG/TopoScaleEEG/Sleep-EDF/data/sleep-cassette/SC4271F0-PSG.edf",
+    "windows": 18300
+  },
+  {
+    "subject": "SC427",
+    "run": "2",
+    "path": "/data7/wenyunxiang/TopoScale-EEG/TopoScaleEEG/Sleep-EDF/data/sleep-cassette/SC4272F0-PSG.edf",
+    "windows": 21525
+  },
+  {
+    "subject": "SC428",
+    "run": "1",
+    "path": "/data7/wenyunxiang/TopoScale-EEG/TopoScaleEEG/Sleep-EDF/data/sleep-cassette/SC4281G0-PSG.edf",
+    "windows": 20910
+  },
+  {
+    "subject": "SC428",
+    "run": "2",
+    "path": "/data7/wenyunxiang/TopoScale-EEG/TopoScaleEEG/Sleep-EDF/data/sleep-cassette/SC4282G0-PSG.edf",
+    "windows": 21105
+  },
+  {
+    "subject": "SC429",
+    "run": "1",
+    "path": "/data7/wenyunxiang/TopoScale-EEG/TopoScaleEEG/Sleep-EDF/data/sleep-cassette/SC4291G0-PSG.edf",
+    "windows": 20670
+  },
+  {
+    "subject": "SC429",
+    "run": "2",
+    "path": "/data7/wenyunxiang/TopoScale-EEG/TopoScaleEEG/Sleep-EDF/data/sleep-cassette/SC4292G0-PSG.edf",
+    "windows": 21075
+  },
+  {
+    "subject": "SC430",
+    "run": "1",
+    "path": "/data7/wenyunxiang/TopoScale-EEG/TopoScaleEEG/Sleep-EDF/data/sleep-cassette/SC4301E0-PSG.edf",
+    "windows": 19845
+  },
+  {
+    "subject": "SC430",
+    "run": "2",
+    "path": "/data7/wenyunxiang/TopoScale-EEG/TopoScaleEEG/Sleep-EDF/data/sleep-cassette/SC4302E0-PSG.edf",
+    "windows": 21060
+  },
+  {
+    "subject": "SC431",
+    "run": "1",
+    "path": "/data7/wenyunxiang/TopoScale-EEG/TopoScaleEEG/Sleep-EDF/data/sleep-cassette/SC4311E0-PSG.edf",
+    "windows": 20025
+  },
+  {
+    "subject": "SC431",
+    "run": "2",
+    "path": "/data7/wenyunxiang/TopoScale-EEG/TopoScaleEEG/Sleep-EDF/data/sleep-cassette/SC4312E0-PSG.edf",
+    "windows": 20250
+  },
+  {
+    "subject": "SC432",
+    "run": "1",
+    "path": "/data7/wenyunxiang/TopoScale-EEG/TopoScaleEEG/Sleep-EDF/data/sleep-cassette/SC4321E0-PSG.edf",
+    "windows": 20175
+  },
+  {
+    "subject": "SC432",
+    "run": "2",
+    "path": "/data7/wenyunxiang/TopoScale-EEG/TopoScaleEEG/Sleep-EDF/data/sleep-cassette/SC4322E0-PSG.edf",
+    "windows": 19620
+  },
+  {
+    "subject": "SC433",
+    "run": "1",
+    "path": "/data7/wenyunxiang/TopoScale-EEG/TopoScaleEEG/Sleep-EDF/data/sleep-cassette/SC4331F0-PSG.edf",
+    "windows": 21075
+  },
+  {
+    "subject": "SC433",
+    "run": "2",
+    "path": "/data7/wenyunxiang/TopoScale-EEG/TopoScaleEEG/Sleep-EDF/data/sleep-cassette/SC4332F0-PSG.edf",
+    "windows": 20700
+  },
+  {
+    "subject": "SC434",
+    "run": "1",
+    "path": "/data7/wenyunxiang/TopoScale-EEG/TopoScaleEEG/Sleep-EDF/data/sleep-cassette/SC4341F0-PSG.edf",
+    "windows": 20625
+  },
+  {
+    "subject": "SC434",
+    "run": "2",
+    "path": "/data7/wenyunxiang/TopoScale-EEG/TopoScaleEEG/Sleep-EDF/data/sleep-cassette/SC4342F0-PSG.edf",
+    "windows": 20925
+  },
+  {
+    "subject": "SC435",
+    "run": "1",
+    "path": "/data7/wenyunxiang/TopoScale-EEG/TopoScaleEEG/Sleep-EDF/data/sleep-cassette/SC4351F0-PSG.edf",
+    "windows": 20325
+  },
+  {
+    "subject": "SC435",
+    "run": "2",
+    "path": "/data7/wenyunxiang/TopoScale-EEG/TopoScaleEEG/Sleep-EDF/data/sleep-cassette/SC4352F0-PSG.edf",
+    "windows": 18990
+  },
+  {
+    "subject": "SC436",
+    "run": "2",
+    "path": "/data7/wenyunxiang/TopoScale-EEG/TopoScaleEEG/Sleep-EDF/data/sleep-cassette/SC4362F0-PSG.edf",
+    "windows": 16995
+  },
+  {
+    "subject": "SC437",
+    "run": "1",
+    "path": "/data7/wenyunxiang/TopoScale-EEG/TopoScaleEEG/Sleep-EDF/data/sleep-cassette/SC4371F0-PSG.edf",
+    "windows": 21375
+  },
+  {
+    "subject": "SC437",
+    "run": "2",
+    "path": "/data7/wenyunxiang/TopoScale-EEG/TopoScaleEEG/Sleep-EDF/data/sleep-cassette/SC4372F0-PSG.edf",
+    "windows": 21300
+  },
+  {
+    "subject": "SC438",
+    "run": "1",
+    "path": "/data7/wenyunxiang/TopoScale-EEG/TopoScaleEEG/Sleep-EDF/data/sleep-cassette/SC4381F0-PSG.edf",
+    "windows": 20625
+  },
+  {
+    "subject": "SC438",
+    "run": "2",
+    "path": "/data7/wenyunxiang/TopoScale-EEG/TopoScaleEEG/Sleep-EDF/data/sleep-cassette/SC4382F0-PSG.edf",
+    "windows": 20775
+  },
+  {
+    "subject": "SC440",
+    "run": "1",
+    "path": "/data7/wenyunxiang/TopoScale-EEG/TopoScaleEEG/Sleep-EDF/data/sleep-cassette/SC4401E0-PSG.edf",
+    "windows": 19725
+  },
+  {
+    "subject": "SC440",
+    "run": "2",
+    "path": "/data7/wenyunxiang/TopoScale-EEG/TopoScaleEEG/Sleep-EDF/data/sleep-cassette/SC4402E0-PSG.edf",
+    "windows": 20925
+  },
+  {
+    "subject": "SC441",
+    "run": "1",
+    "path": "/data7/wenyunxiang/TopoScale-EEG/TopoScaleEEG/Sleep-EDF/data/sleep-cassette/SC4411E0-PSG.edf",
+    "windows": 20460
+  },
+  {
+    "subject": "SC441",
+    "run": "2",
+    "path": "/data7/wenyunxiang/TopoScale-EEG/TopoScaleEEG/Sleep-EDF/data/sleep-cassette/SC4412E0-PSG.edf",
+    "windows": 21435
+  },
+  {
+    "subject": "SC442",
+    "run": "1",
+    "path": "/data7/wenyunxiang/TopoScale-EEG/TopoScaleEEG/Sleep-EDF/data/sleep-cassette/SC4421E0-PSG.edf",
+    "windows": 20730
+  },
+  {
+    "subject": "SC442",
+    "run": "2",
+    "path": "/data7/wenyunxiang/TopoScale-EEG/TopoScaleEEG/Sleep-EDF/data/sleep-cassette/SC4422E0-PSG.edf",
+    "windows": 20115
+  },
+  {
+    "subject": "SC443",
+    "run": "1",
+    "path": "/data7/wenyunxiang/TopoScale-EEG/TopoScaleEEG/Sleep-EDF/data/sleep-cassette/SC4431E0-PSG.edf",
+    "windows": 21075
+  },
+  {
+    "subject": "SC443",
+    "run": "2",
+    "path": "/data7/wenyunxiang/TopoScale-EEG/TopoScaleEEG/Sleep-EDF/data/sleep-cassette/SC4432E0-PSG.edf",
+    "windows": 20850
+  },
+  {
+    "subject": "SC444",
+    "run": "1",
+    "path": "/data7/wenyunxiang/TopoScale-EEG/TopoScaleEEG/Sleep-EDF/data/sleep-cassette/SC4441E0-PSG.edf",
+    "windows": 19650
+  },
+  {
+    "subject": "SC444",
+    "run": "2",
+    "path": "/data7/wenyunxiang/TopoScale-EEG/TopoScaleEEG/Sleep-EDF/data/sleep-cassette/SC4442E0-PSG.edf",
+    "windows": 20835
+  },
+  {
+    "subject": "SC445",
+    "run": "1",
+    "path": "/data7/wenyunxiang/TopoScale-EEG/TopoScaleEEG/Sleep-EDF/data/sleep-cassette/SC4451F0-PSG.edf",
+    "windows": 20925
+  },
+  {
+    "subject": "SC445",
+    "run": "2",
+    "path": "/data7/wenyunxiang/TopoScale-EEG/TopoScaleEEG/Sleep-EDF/data/sleep-cassette/SC4452F0-PSG.edf",
+    "windows": 20025
+  },
+  {
+    "subject": "SC446",
+    "run": "1",
+    "path": "/data7/wenyunxiang/TopoScale-EEG/TopoScaleEEG/Sleep-EDF/data/sleep-cassette/SC4461F0-PSG.edf",
+    "windows": 20220
+  },
+  {
+    "subject": "SC446",
+    "run": "2",
+    "path": "/data7/wenyunxiang/TopoScale-EEG/TopoScaleEEG/Sleep-EDF/data/sleep-cassette/SC4462F0-PSG.edf",
+    "windows": 21420
+  },
+  {
+    "subject": "SC447",
+    "run": "1",
+    "path": "/data7/wenyunxiang/TopoScale-EEG/TopoScaleEEG/Sleep-EDF/data/sleep-cassette/SC4471F0-PSG.edf",
+    "windows": 20550
+  },
+  {
+    "subject": "SC447",
+    "run": "2",
+    "path": "/data7/wenyunxiang/TopoScale-EEG/TopoScaleEEG/Sleep-EDF/data/sleep-cassette/SC4472F0-PSG.edf",
+    "windows": 20925
+  },
+  {
+    "subject": "SC448",
+    "run": "1",
+    "path": "/data7/wenyunxiang/TopoScale-EEG/TopoScaleEEG/Sleep-EDF/data/sleep-cassette/SC4481F0-PSG.edf",
+    "windows": 21600
+  },
+  {
+    "subject": "SC448",
+    "run": "2",
+    "path": "/data7/wenyunxiang/TopoScale-EEG/TopoScaleEEG/Sleep-EDF/data/sleep-cassette/SC4482F0-PSG.edf",
+    "windows": 21600
+  },
+  {
+    "subject": "SC449",
+    "run": "1",
+    "path": "/data7/wenyunxiang/TopoScale-EEG/TopoScaleEEG/Sleep-EDF/data/sleep-cassette/SC4491G0-PSG.edf",
+    "windows": 21000
+  },
+  {
+    "subject": "SC449",
+    "run": "2",
+    "path": "/data7/wenyunxiang/TopoScale-EEG/TopoScaleEEG/Sleep-EDF/data/sleep-cassette/SC4492G0-PSG.edf",
+    "windows": 16020
+  },
+  {
+    "subject": "SC450",
+    "run": "1",
+    "path": "/data7/wenyunxiang/TopoScale-EEG/TopoScaleEEG/Sleep-EDF/data/sleep-cassette/SC4501E0-PSG.edf",
+    "windows": 20625
+  },
+  {
+    "subject": "SC450",
+    "run": "2",
+    "path": "/data7/wenyunxiang/TopoScale-EEG/TopoScaleEEG/Sleep-EDF/data/sleep-cassette/SC4502E0-PSG.edf",
+    "windows": 20775
+  },
+  {
+    "subject": "SC451",
+    "run": "1",
+    "path": "/data7/wenyunxiang/TopoScale-EEG/TopoScaleEEG/Sleep-EDF/data/sleep-cassette/SC4511E0-PSG.edf",
+    "windows": 20340
+  },
+  {
+    "subject": "SC451",
+    "run": "2",
+    "path": "/data7/wenyunxiang/TopoScale-EEG/TopoScaleEEG/Sleep-EDF/data/sleep-cassette/SC4512E0-PSG.edf",
+    "windows": 20625
+  },
+  {
+    "subject": "SC452",
+    "run": "2",
+    "path": "/data7/wenyunxiang/TopoScale-EEG/TopoScaleEEG/Sleep-EDF/data/sleep-cassette/SC4522E0-PSG.edf",
+    "windows": 20805
+  },
+  {
+    "subject": "SC453",
+    "run": "1",
+    "path": "/data7/wenyunxiang/TopoScale-EEG/TopoScaleEEG/Sleep-EDF/data/sleep-cassette/SC4531E0-PSG.edf",
+    "windows": 19515
+  },
+  {
+    "subject": "SC453",
+    "run": "2",
+    "path": "/data7/wenyunxiang/TopoScale-EEG/TopoScaleEEG/Sleep-EDF/data/sleep-cassette/SC4532E0-PSG.edf",
+    "windows": 20580
+  },
+  {
+    "subject": "SC454",
+    "run": "1",
+    "path": "/data7/wenyunxiang/TopoScale-EEG/TopoScaleEEG/Sleep-EDF/data/sleep-cassette/SC4541F0-PSG.edf",
+    "windows": 20550
+  },
+  {
+    "subject": "SC454",
+    "run": "2",
+    "path": "/data7/wenyunxiang/TopoScale-EEG/TopoScaleEEG/Sleep-EDF/data/sleep-cassette/SC4542F0-PSG.edf",
+    "windows": 20100
+  },
+  {
+    "subject": "SC455",
+    "run": "1",
+    "path": "/data7/wenyunxiang/TopoScale-EEG/TopoScaleEEG/Sleep-EDF/data/sleep-cassette/SC4551F0-PSG.edf",
+    "windows": 20790
+  },
+  {
+    "subject": "SC455",
+    "run": "2",
+    "path": "/data7/wenyunxiang/TopoScale-EEG/TopoScaleEEG/Sleep-EDF/data/sleep-cassette/SC4552F0-PSG.edf",
+    "windows": 21075
+  },
+  {
+    "subject": "SC456",
+    "run": "1",
+    "path": "/data7/wenyunxiang/TopoScale-EEG/TopoScaleEEG/Sleep-EDF/data/sleep-cassette/SC4561F0-PSG.edf",
+    "windows": 20280
+  },
+  {
+    "subject": "SC456",
+    "run": "2",
+    "path": "/data7/wenyunxiang/TopoScale-EEG/TopoScaleEEG/Sleep-EDF/data/sleep-cassette/SC4562F0-PSG.edf",
+    "windows": 21000
+  },
+  {
+    "subject": "SC457",
+    "run": "1",
+    "path": "/data7/wenyunxiang/TopoScale-EEG/TopoScaleEEG/Sleep-EDF/data/sleep-cassette/SC4571F0-PSG.edf",
+    "windows": 21375
+  },
+  {
+    "subject": "SC457",
+    "run": "2",
+    "path": "/data7/wenyunxiang/TopoScale-EEG/TopoScaleEEG/Sleep-EDF/data/sleep-cassette/SC4572F0-PSG.edf",
+    "windows": 21600
+  },
+  {
+    "subject": "SC458",
+    "run": "1",
+    "path": "/data7/wenyunxiang/TopoScale-EEG/TopoScaleEEG/Sleep-EDF/data/sleep-cassette/SC4581G0-PSG.edf",
+    "windows": 20535
+  },
+  {
+    "subject": "SC458",
+    "run": "2",
+    "path": "/data7/wenyunxiang/TopoScale-EEG/TopoScaleEEG/Sleep-EDF/data/sleep-cassette/SC4582G0-PSG.edf",
+    "windows": 19755
+  },
+  {
+    "subject": "SC459",
+    "run": "1",
+    "path": "/data7/wenyunxiang/TopoScale-EEG/TopoScaleEEG/Sleep-EDF/data/sleep-cassette/SC4591G0-PSG.edf",
+    "windows": 21150
+  },
+  {
+    "subject": "SC459",
+    "run": "2",
+    "path": "/data7/wenyunxiang/TopoScale-EEG/TopoScaleEEG/Sleep-EDF/data/sleep-cassette/SC4592G0-PSG.edf",
+    "windows": 15300
+  },
+  {
+    "subject": "SC460",
+    "run": "1",
+    "path": "/data7/wenyunxiang/TopoScale-EEG/TopoScaleEEG/Sleep-EDF/data/sleep-cassette/SC4601E0-PSG.edf",
+    "windows": 20475
+  },
+  {
+    "subject": "SC460",
+    "run": "2",
+    "path": "/data7/wenyunxiang/TopoScale-EEG/TopoScaleEEG/Sleep-EDF/data/sleep-cassette/SC4602E0-PSG.edf",
+    "windows": 21000
+  },
+  {
+    "subject": "SC461",
+    "run": "1",
+    "path": "/data7/wenyunxiang/TopoScale-EEG/TopoScaleEEG/Sleep-EDF/data/sleep-cassette/SC4611E0-PSG.edf",
+    "windows": 19875
+  },
+  {
+    "subject": "SC461",
+    "run": "2",
+    "path": "/data7/wenyunxiang/TopoScale-EEG/TopoScaleEEG/Sleep-EDF/data/sleep-cassette/SC4612E0-PSG.edf",
+    "windows": 20475
+  },
+  {
+    "subject": "SC462",
+    "run": "1",
+    "path": "/data7/wenyunxiang/TopoScale-EEG/TopoScaleEEG/Sleep-EDF/data/sleep-cassette/SC4621E0-PSG.edf",
+    "windows": 19590
+  },
+  {
+    "subject": "SC462",
+    "run": "2",
+    "path": "/data7/wenyunxiang/TopoScale-EEG/TopoScaleEEG/Sleep-EDF/data/sleep-cassette/SC4622E0-PSG.edf",
+    "windows": 21420
+  },
+  {
+    "subject": "SC463",
+    "run": "1",
+    "path": "/data7/wenyunxiang/TopoScale-EEG/TopoScaleEEG/Sleep-EDF/data/sleep-cassette/SC4631E0-PSG.edf",
+    "windows": 20685
+  },
+  {
+    "subject": "SC463",
+    "run": "2",
+    "path": "/data7/wenyunxiang/TopoScale-EEG/TopoScaleEEG/Sleep-EDF/data/sleep-cassette/SC4632E0-PSG.edf",
+    "windows": 21360
+  },
+  {
+    "subject": "SC464",
+    "run": "1",
+    "path": "/data7/wenyunxiang/TopoScale-EEG/TopoScaleEEG/Sleep-EDF/data/sleep-cassette/SC4641E0-PSG.edf",
+    "windows": 20100
+  },
+  {
+    "subject": "SC464",
+    "run": "2",
+    "path": "/data7/wenyunxiang/TopoScale-EEG/TopoScaleEEG/Sleep-EDF/data/sleep-cassette/SC4642E0-PSG.edf",
+    "windows": 20925
+  },
+  {
+    "subject": "SC465",
+    "run": "1",
+    "path": "/data7/wenyunxiang/TopoScale-EEG/TopoScaleEEG/Sleep-EDF/data/sleep-cassette/SC4651E0-PSG.edf",
+    "windows": 21450
+  },
+  {
+    "subject": "SC465",
+    "run": "2",
+    "path": "/data7/wenyunxiang/TopoScale-EEG/TopoScaleEEG/Sleep-EDF/data/sleep-cassette/SC4652E0-PSG.edf",
+    "windows": 21300
+  },
+  {
+    "subject": "SC466",
+    "run": "1",
+    "path": "/data7/wenyunxiang/TopoScale-EEG/TopoScaleEEG/Sleep-EDF/data/sleep-cassette/SC4661E0-PSG.edf",
+    "windows": 20550
+  },
+  {
+    "subject": "SC466",
+    "run": "2",
+    "path": "/data7/wenyunxiang/TopoScale-EEG/TopoScaleEEG/Sleep-EDF/data/sleep-cassette/SC4662E0-PSG.edf",
+    "windows": 21150
+  },
+  {
+    "subject": "SC467",
+    "run": "1",
+    "path": "/data7/wenyunxiang/TopoScale-EEG/TopoScaleEEG/Sleep-EDF/data/sleep-cassette/SC4671G0-PSG.edf",
+    "windows": 20850
+  },
+  {
+    "subject": "SC467",
+    "run": "2",
+    "path": "/data7/wenyunxiang/TopoScale-EEG/TopoScaleEEG/Sleep-EDF/data/sleep-cassette/SC4672G0-PSG.edf",
+    "windows": 19350
+  },
+  {
+    "subject": "SC470",
+    "run": "1",
+    "path": "/data7/wenyunxiang/TopoScale-EEG/TopoScaleEEG/Sleep-EDF/data/sleep-cassette/SC4701E0-PSG.edf",
+    "windows": 20100
+  },
+  {
+    "subject": "SC470",
+    "run": "2",
+    "path": "/data7/wenyunxiang/TopoScale-EEG/TopoScaleEEG/Sleep-EDF/data/sleep-cassette/SC4702E0-PSG.edf",
+    "windows": 19680
+  },
+  {
+    "subject": "SC471",
+    "run": "1",
+    "path": "/data7/wenyunxiang/TopoScale-EEG/TopoScaleEEG/Sleep-EDF/data/sleep-cassette/SC4711E0-PSG.edf",
+    "windows": 20475
+  },
+  {
+    "subject": "SC471",
+    "run": "2",
+    "path": "/data7/wenyunxiang/TopoScale-EEG/TopoScaleEEG/Sleep-EDF/data/sleep-cassette/SC4712E0-PSG.edf",
+    "windows": 21150
+  },
+  {
+    "subject": "SC472",
+    "run": "1",
+    "path": "/data7/wenyunxiang/TopoScale-EEG/TopoScaleEEG/Sleep-EDF/data/sleep-cassette/SC4721E0-PSG.edf",
+    "windows": 17565
+  },
+  {
+    "subject": "SC472",
+    "run": "2",
+    "path": "/data7/wenyunxiang/TopoScale-EEG/TopoScaleEEG/Sleep-EDF/data/sleep-cassette/SC4722E0-PSG.edf",
+    "windows": 20595
+  },
+  {
+    "subject": "SC473",
+    "run": "1",
+    "path": "/data7/wenyunxiang/TopoScale-EEG/TopoScaleEEG/Sleep-EDF/data/sleep-cassette/SC4731E0-PSG.edf",
+    "windows": 20850
+  },
+  {
+    "subject": "SC473",
+    "run": "2",
+    "path": "/data7/wenyunxiang/TopoScale-EEG/TopoScaleEEG/Sleep-EDF/data/sleep-cassette/SC4732E0-PSG.edf",
+    "windows": 18900
+  },
+  {
+    "subject": "SC474",
+    "run": "1",
+    "path": "/data7/wenyunxiang/TopoScale-EEG/TopoScaleEEG/Sleep-EDF/data/sleep-cassette/SC4741E0-PSG.edf",
+    "windows": 20175
+  },
+  {
+    "subject": "SC474",
+    "run": "2",
+    "path": "/data7/wenyunxiang/TopoScale-EEG/TopoScaleEEG/Sleep-EDF/data/sleep-cassette/SC4742E0-PSG.edf",
+    "windows": 19875
+  },
+  {
+    "subject": "SC475",
+    "run": "1",
+    "path": "/data7/wenyunxiang/TopoScale-EEG/TopoScaleEEG/Sleep-EDF/data/sleep-cassette/SC4751E0-PSG.edf",
+    "windows": 20100
+  },
+  {
+    "subject": "SC475",
+    "run": "2",
+    "path": "/data7/wenyunxiang/TopoScale-EEG/TopoScaleEEG/Sleep-EDF/data/sleep-cassette/SC4752E0-PSG.edf",
+    "windows": 18525
+  },
+  {
+    "subject": "SC476",
+    "run": "1",
+    "path": "/data7/wenyunxiang/TopoScale-EEG/TopoScaleEEG/Sleep-EDF/data/sleep-cassette/SC4761E0-PSG.edf",
+    "windows": 19725
+  },
+  {
+    "subject": "SC476",
+    "run": "2",
+    "path": "/data7/wenyunxiang/TopoScale-EEG/TopoScaleEEG/Sleep-EDF/data/sleep-cassette/SC4762E0-PSG.edf",
+    "windows": 21075
+  },
+  {
+    "subject": "SC477",
+    "run": "1",
+    "path": "/data7/wenyunxiang/TopoScale-EEG/TopoScaleEEG/Sleep-EDF/data/sleep-cassette/SC4771G0-PSG.edf",
+    "windows": 20670
+  },
+  {
+    "subject": "SC477",
+    "run": "2",
+    "path": "/data7/wenyunxiang/TopoScale-EEG/TopoScaleEEG/Sleep-EDF/data/sleep-cassette/SC4772G0-PSG.edf",
+    "windows": 16815
+  },
+  {
+    "subject": "SC480",
+    "run": "1",
+    "path": "/data7/wenyunxiang/TopoScale-EEG/TopoScaleEEG/Sleep-EDF/data/sleep-cassette/SC4801G0-PSG.edf",
+    "windows": 20805
+  },
+  {
+    "subject": "SC480",
+    "run": "2",
+    "path": "/data7/wenyunxiang/TopoScale-EEG/TopoScaleEEG/Sleep-EDF/data/sleep-cassette/SC4802G0-PSG.edf",
+    "windows": 21075
+  },
+  {
+    "subject": "SC481",
+    "run": "1",
+    "path": "/data7/wenyunxiang/TopoScale-EEG/TopoScaleEEG/Sleep-EDF/data/sleep-cassette/SC4811G0-PSG.edf",
+    "windows": 18015
+  },
+  {
+    "subject": "SC481",
+    "run": "2",
+    "path": "/data7/wenyunxiang/TopoScale-EEG/TopoScaleEEG/Sleep-EDF/data/sleep-cassette/SC4812G0-PSG.edf",
+    "windows": 18120
+  },
+  {
+    "subject": "SC482",
+    "run": "1",
+    "path": "/data7/wenyunxiang/TopoScale-EEG/TopoScaleEEG/Sleep-EDF/data/sleep-cassette/SC4821G0-PSG.edf",
+    "windows": 20415
+  },
+  {
+    "subject": "SC482",
+    "run": "2",
+    "path": "/data7/wenyunxiang/TopoScale-EEG/TopoScaleEEG/Sleep-EDF/data/sleep-cassette/SC4822G0-PSG.edf",
+    "windows": 21075
+  }
+]

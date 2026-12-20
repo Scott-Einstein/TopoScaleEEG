@@ -1,0 +1,110 @@
+{
+  "winner": 17,
+  "validation": [
+    {
+      "mode": 17,
+      "strategy": "full",
+      "stage": "full",
+      "head_lr": 0.001,
+      "encoder_lr": 1e-05,
+      "l2sp": 0.0,
+      "ea": false,
+      "scratch": false,
+      "epoch": 3,
+      "loss": 0.6220992238898027,
+      "val_loss": 0.6437805891036987,
+      "acc": 0.6284153005464481,
+      "ba": 0.6308069190093508,
+      "f1": 0.6249858736843692,
+      "left_recall": 0.5213903743315508,
+      "right_recall": 0.7402234636871509,
+      "subject_acc": 0.6280701754385964,
+      "cm": [
+        [
+          195,
+          179
+        ],
+        [
+          93,
+          265
+        ]
+      ]
+    }
+  ],
+  "preprocessing": {
+    "preprocess": {
+      "input_mode": "v2",
+      "sample_rate": 100,
+      "window_samples": 400,
+      "band_hz": [
+        1.0,
+        40.0
+      ],
+      "tmin_sec": 0.0,
+      "tmax_sec": 4.0,
+      "car": true,
+      "demean": true,
+      "filter_method": "butter4_sosfiltfilt",
+      "resample_method": "resample_poly"
+    },
+    "normalization": {
+      "median_uV": 0.0,
+      "iqr_uV": 18.52880620956421
+    },
+    "requested": "auto"
+  },
+  "checkpoint": "/data7/wenyunxiang/TopoScale-EEG/TopoScaleEEG/pretrain/runs/v3_full/mixed/best_teacher.pt",
+  "encoder_epoch": 100,
+  "training_trials": 3420,
+  "device": "cuda:1",
+  "batch_size": 64,
+  "epochs": 50,
+  "seed": 2026,
+  "options": {
+    "pretrained": "/data7/wenyunxiang/TopoScale-EEG/TopoScaleEEG/pretrain/runs/v3_full/mixed/best_teacher.pt",
+    "data_dir": "/data7/wenyunxiang/TopoScale-EEG/TopoScaleEEG/EEGMMIDB/data",
+    "cache": null,
+    "input_mode": "auto",
+    "out_dir": "motor_imagery/data/motor_imagery/runs/mixed_auto_v31_teacher",
+    "device": "cuda:1",
+    "modes": [
+      17
+    ],
+    "strategy": "full",
+    "scratch_control": false,
+    "epochs": 50,
+    "ea": false,
+    "l2sp": 0.0,
+    "batch_size": 64,
+    "seed": 2026,
+    "mirror_prob": 0.5,
+    "mirror_weight": 0.1,
+    "head_lr": null,
+    "encoder_lr": 1e-05,
+    "scratch_lr": 0.0003,
+    "weight_decay": 0.01,
+    "label_smoothing": 0.0,
+    "patience": 4,
+    "label_fraction": 1.0,
+    "scratch_all": false
+  },
+  "test": {
+    "acc": 0.6470588235294118,
+    "ba": 0.646602280183727,
+    "f1": 0.6419929837211238,
+    "left_recall": 0.5301837270341208,
+    "right_recall": 0.7630208333333334,
+    "subject_acc": 0.6470588235294117,
+    "cm": [
+      [
+        202,
+        179
+      ],
+      [
+        91,
+        293
+      ]
+    ],
+    "recall_gap": 0.23283710629921262
+  }
+}

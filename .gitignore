@@ -63,3 +63,7 @@ Thumbs.db
 # 其他本地文件
 .workbuddy-ai/
 draft/
+
+# Keep motor imagery weights and pretraining array caches local
+/motor_imagery/data/motor_imagery/runs/**/*.pt
+/pretrain/runs/*/data/*/cache/*.npy

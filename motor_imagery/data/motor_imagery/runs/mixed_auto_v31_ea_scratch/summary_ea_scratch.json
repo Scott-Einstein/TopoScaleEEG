@@ -1,0 +1,158 @@
+{
+  "winner": 17,
+  "validation": [
+    {
+      "mode": 17,
+      "strategy": "full",
+      "stage": "full",
+      "head_lr": 0.001,
+      "encoder_lr": 1e-05,
+      "l2sp": 0.0,
+      "ea": true,
+      "scratch": false,
+      "epoch": 10,
+      "loss": 0.5150094015556469,
+      "val_loss": 0.6187981963157654,
+      "acc": 0.662568306010929,
+      "ba": 0.6612418964538583,
+      "f1": 0.6606525162397077,
+      "left_recall": 0.7219251336898396,
+      "right_recall": 0.6005586592178771,
+      "subject_acc": 0.6633771929824561,
+      "cm": [
+        [
+          270,
+          104
+        ],
+        [
+          143,
+          215
+        ]
+      ]
+    }
+  ],
+  "preprocessing": {
+    "preprocess": {
+      "input_mode": "v2",
+      "sample_rate": 100,
+      "window_samples": 400,
+      "band_hz": [
+        1.0,
+        40.0
+      ],
+      "tmin_sec": 0.0,
+      "tmax_sec": 4.0,
+      "car": true,
+      "demean": true,
+      "filter_method": "butter4_sosfiltfilt",
+      "resample_method": "resample_poly"
+    },
+    "normalization": {
+      "median_uV": 0.0,
+      "iqr_uV": 18.52880620956421
+    },
+    "requested": "auto"
+  },
+  "checkpoint": "/data7/wenyunxiang/TopoScale-EEG/TopoScaleEEG/pretrain/runs/v3_full/mixed/best_encoder.pt",
+  "encoder_epoch": 100,
+  "training_trials": 3420,
+  "device": "cuda:1",
+  "batch_size": 64,
+  "epochs": 50,
+  "seed": 2026,
+  "options": {
+    "pretrained": "/data7/wenyunxiang/TopoScale-EEG/TopoScaleEEG/pretrain/runs/v3_full/mixed/best_encoder.pt",
+    "data_dir": "/data7/wenyunxiang/TopoScale-EEG/TopoScaleEEG/EEGMMIDB/data",
+    "cache": null,
+    "input_mode": "auto",
+    "out_dir": "motor_imagery/data/motor_imagery/runs/mixed_auto_v31_ea_scratch",
+    "device": "cuda:1",
+    "modes": [
+      17
+    ],
+    "strategy": "full",
+    "scratch_control": true,
+    "epochs": 50,
+    "ea": true,
+    "l2sp": 0.0,
+    "batch_size": 64,
+    "seed": 2026,
+    "mirror_prob": 0.5,
+    "mirror_weight": 0.1,
+    "head_lr": null,
+    "encoder_lr": 1e-05,
+    "scratch_lr": 0.0003,
+    "weight_decay": 0.01,
+    "label_smoothing": 0.0,
+    "patience": 4,
+    "label_fraction": 1.0,
+    "scratch_all": false
+  },
+  "scratch_validation": {
+    "mode": 17,
+    "strategy": "full",
+    "stage": "full",
+    "head_lr": 0.001,
+    "encoder_lr": 0.0003,
+    "l2sp": 0.0,
+    "ea": true,
+    "scratch": true,
+    "epoch": 3,
+    "loss": 0.5699829458493239,
+    "val_loss": 0.6287347674369812,
+    "acc": 0.6584699453551912,
+    "ba": 0.6591431900337585,
+    "f1": 0.6583781362007168,
+    "left_recall": 0.6283422459893048,
+    "right_recall": 0.6899441340782123,
+    "subject_acc": 0.6586257309941521,
+    "cm": [
+      [
+        235,
+        139
+      ],
+      [
+        111,
+        247
+      ]
+    ]
+  },
+  "test": {
+    "acc": 0.7084967320261438,
+    "ba": 0.7084256069553806,
+    "f1": 0.7083691614427431,
+    "left_recall": 0.6902887139107612,
+    "right_recall": 0.7265625,
+    "subject_acc": 0.7084967320261438,
+    "cm": [
+      [
+        263,
+        118
+      ],
+      [
+        105,
+        279
+      ]
+    ],
+    "recall_gap": 0.03627378608923881
+  },
+  "scratch_test": {
+    "acc": 0.6588235294117647,
+    "ba": 0.658197998687664,
+    "f1": 0.6496177057431004,
+    "left_recall": 0.49868766404199477,
+    "right_recall": 0.8177083333333334,
+    "subject_acc": 0.6588235294117647,
+    "cm": [
+      [
+        190,
+        191
+      ],
+      [
+        70,
+        314
+      ]
+    ],
+    "recall_gap": 0.3190206692913386
+  }
+}

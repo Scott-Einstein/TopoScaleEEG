@@ -1,0 +1,260 @@
+{
+  "winner": 17,
+  "validation": [
+    {
+      "mode": 6,
+      "strategy": "full",
+      "stage": "full",
+      "head_lr": 0.001,
+      "encoder_lr": 0.0003,
+      "l2sp": 0.0,
+      "ea": true,
+      "scratch": false,
+      "epoch": 5,
+      "loss": 0.3137542546144006,
+      "val_loss": 0.4523788094520569,
+      "acc": 0.8046448087431693,
+      "ba": 0.8057165476652826,
+      "f1": 0.8044517509037072,
+      "left_recall": 0.7566844919786097,
+      "right_recall": 0.8547486033519553,
+      "subject_acc": 0.8028508771929824,
+      "cm": [
+        [
+          283,
+          91
+        ],
+        [
+          52,
+          306
+        ]
+      ]
+    },
+    {
+      "mode": 8,
+      "strategy": "full",
+      "stage": "full",
+      "head_lr": 0.001,
+      "encoder_lr": 0.0003,
+      "l2sp": 0.0,
+      "ea": true,
+      "scratch": false,
+      "epoch": 5,
+      "loss": 0.48121766207510963,
+      "val_loss": 0.6465270519256592,
+      "acc": 0.6707650273224044,
+      "ba": 0.6700997819137813,
+      "f1": 0.6700945328059693,
+      "left_recall": 0.7005347593582888,
+      "right_recall": 0.6396648044692738,
+      "subject_acc": 0.6720029239766081,
+      "cm": [
+        [
+          262,
+          112
+        ],
+        [
+          129,
+          229
+        ]
+      ]
+    },
+    {
+      "mode": 11,
+      "strategy": "full",
+      "stage": "full",
+      "head_lr": 0.001,
+      "encoder_lr": 0.0003,
+      "l2sp": 0.0,
+      "ea": true,
+      "scratch": false,
+      "epoch": 4,
+      "loss": 0.3708423636810124,
+      "val_loss": 0.42661023139953613,
+      "acc": 0.7978142076502732,
+      "ba": 0.7973590655154901,
+      "f1": 0.797517942583732,
+      "left_recall": 0.8181818181818182,
+      "right_recall": 0.776536312849162,
+      "subject_acc": 0.7964912280701755,
+      "cm": [
+        [
+          306,
+          68
+        ],
+        [
+          80,
+          278
+        ]
+      ]
+    },
+    {
+      "mode": 13,
+      "strategy": "partial",
+      "stage": "partial",
+      "head_lr": 0.001,
+      "encoder_lr": 0.0003,
+      "l2sp": 0.0,
+      "ea": true,
+      "scratch": false,
+      "epoch": 7,
+      "loss": 0.23377585606268275,
+      "val_loss": 0.5353485941886902,
+      "acc": 0.7978142076502732,
+      "ba": 0.7993905535804977,
+      "f1": 0.7972086615352362,
+      "left_recall": 0.7272727272727273,
+      "right_recall": 0.8715083798882681,
+      "subject_acc": 0.7973684210526316,
+      "cm": [
+        [
+          272,
+          102
+        ],
+        [
+          46,
+          312
+        ]
+      ]
+    },
+    {
+      "mode": 15,
+      "strategy": "full",
+      "stage": "full",
+      "head_lr": 0.001,
+      "encoder_lr": 0.0003,
+      "l2sp": 0.0,
+      "ea": true,
+      "scratch": false,
+      "epoch": 12,
+      "loss": 0.062163387543973866,
+      "val_loss": 1.0766263008117676,
+      "acc": 0.8032786885245902,
+      "ba": 0.8024676605024945,
+      "f1": 0.8026895085207704,
+      "left_recall": 0.839572192513369,
+      "right_recall": 0.7653631284916201,
+      "subject_acc": 0.802046783625731,
+      "cm": [
+        [
+          314,
+          60
+        ],
+        [
+          84,
+          274
+        ]
+      ]
+    },
+    {
+      "mode": 17,
+      "strategy": "full",
+      "stage": "full",
+      "head_lr": 0.001,
+      "encoder_lr": 0.0003,
+      "l2sp": 0.0,
+      "ea": true,
+      "scratch": false,
+      "epoch": 4,
+      "loss": 0.37346219960709065,
+      "val_loss": 0.4499109089374542,
+      "acc": 0.8101092896174863,
+      "ba": 0.8100483972156663,
+      "f1": 0.8100295183523494,
+      "left_recall": 0.8128342245989305,
+      "right_recall": 0.8072625698324022,
+      "subject_acc": 0.8089912280701754,
+      "cm": [
+        [
+          304,
+          70
+        ],
+        [
+          69,
+          289
+        ]
+      ]
+    }
+  ],
+  "preprocessing": {
+    "preprocess": {
+      "input_mode": "v2",
+      "sample_rate": 100,
+      "window_samples": 400,
+      "band_hz": [
+        1.0,
+        40.0
+      ],
+      "tmin_sec": 0.0,
+      "tmax_sec": 4.0,
+      "car": true,
+      "demean": true,
+      "filter_method": "butter4_sosfiltfilt",
+      "resample_method": "resample_poly"
+    },
+    "normalization": {
+      "median_uV": 0.0,
+      "iqr_uV": 18.52880620956421
+    },
+    "requested": "auto"
+  },
+  "checkpoint": "/data7/wenyunxiang/TopoScale-EEG/TopoScaleEEG/pretrain/runs/v3_full/mixed/best_encoder.pt",
+  "encoder_epoch": 100,
+  "training_trials": 3420,
+  "device": "cuda:1",
+  "batch_size": 64,
+  "epochs": 50,
+  "seed": 2026,
+  "options": {
+    "pretrained": "/data7/wenyunxiang/TopoScale-EEG/TopoScaleEEG/pretrain/runs/v3_full/mixed/best_encoder.pt",
+    "data_dir": "/data7/wenyunxiang/TopoScale-EEG/TopoScaleEEG/EEGMMIDB/data",
+    "cache": null,
+    "input_mode": "auto",
+    "out_dir": "motor_imagery/data/motor_imagery/runs/mixed_auto_v31_ea_heads_3e-4",
+    "device": "cuda:1",
+    "modes": [
+      6,
+      8,
+      11,
+      13,
+      15,
+      17
+    ],
+    "strategy": "full",
+    "scratch_control": false,
+    "epochs": 50,
+    "ea": true,
+    "l2sp": 0.0,
+    "batch_size": 64,
+    "seed": 2026,
+    "mirror_prob": 0.5,
+    "mirror_weight": 0.1,
+    "head_lr": null,
+    "encoder_lr": 0.0003,
+    "scratch_lr": 0.0003,
+    "weight_decay": 0.01,
+    "label_smoothing": 0.0,
+    "patience": 4,
+    "label_fraction": 1.0,
+    "scratch_all": false
+  },
+  "test": {
+    "acc": 0.8392156862745098,
+    "ba": 0.8393311187664042,
+    "f1": 0.8391057153849442,
+    "left_recall": 0.868766404199475,
+    "right_recall": 0.8098958333333334,
+    "subject_acc": 0.8392156862745098,
+    "cm": [
+      [
+        331,
+        50
+      ],
+      [
+        73,
+        311
+      ]
+    ],
+    "recall_gap": 0.05887057086614167
+  }
+}

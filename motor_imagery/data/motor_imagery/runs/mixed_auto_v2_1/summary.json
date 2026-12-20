@@ -1,0 +1,299 @@
+{
+  "winner": 11,
+  "validation": [
+    {
+      "mode": 5,
+      "strategy": "full",
+      "scratch": false,
+      "epoch": 20,
+      "loss": 0.4828123929207785,
+      "val_loss": 0.7089220285415649,
+      "acc": 0.6734972677595629,
+      "ba": 0.6730125773011084,
+      "f1": 0.673052448630617,
+      "left_recall": 0.6951871657754011,
+      "right_recall": 0.6508379888268156,
+      "subject_acc": 0.6739035087719298,
+      "cm": [
+        [
+          260,
+          114
+        ],
+        [
+          125,
+          233
+        ]
+      ]
+    },
+    {
+      "mode": 6,
+      "strategy": "full",
+      "scratch": false,
+      "epoch": 29,
+      "loss": 0.3243706240291484,
+      "val_loss": 0.7595005631446838,
+      "acc": 0.7021857923497268,
+      "ba": 0.702282436590685,
+      "f1": 0.7021502165148574,
+      "left_recall": 0.6978609625668449,
+      "right_recall": 0.7067039106145251,
+      "subject_acc": 0.6998538011695906,
+      "cm": [
+        [
+          261,
+          113
+        ],
+        [
+          105,
+          253
+        ]
+      ]
+    },
+    {
+      "mode": 7,
+      "strategy": "full",
+      "scratch": false,
+      "epoch": 4,
+      "loss": 0.6933089763797514,
+      "val_loss": 0.6928650736808777,
+      "acc": 0.5109289617486339,
+      "ba": 0.5,
+      "f1": 0.33815551537070526,
+      "left_recall": 1.0,
+      "right_recall": 0.0,
+      "subject_acc": 0.5115497076023392,
+      "cm": [
+        [
+          374,
+          0
+        ],
+        [
+          358,
+          0
+        ]
+      ]
+    },
+    {
+      "mode": 8,
+      "strategy": "full",
+      "scratch": false,
+      "epoch": 16,
+      "loss": 0.513717133817617,
+      "val_loss": 0.674538254737854,
+      "acc": 0.6666666666666666,
+      "ba": 0.6669255818122068,
+      "f1": 0.6666641782688216,
+      "left_recall": 0.6550802139037433,
+      "right_recall": 0.6787709497206704,
+      "subject_acc": 0.6660818713450293,
+      "cm": [
+        [
+          245,
+          129
+        ],
+        [
+          115,
+          243
+        ]
+      ]
+    },
+    {
+      "mode": 9,
+      "strategy": "full",
+      "scratch": false,
+      "epoch": 14,
+      "loss": 0.4779009188824927,
+      "val_loss": 0.7006158232688904,
+      "acc": 0.6707650273224044,
+      "ba": 0.6717130224359932,
+      "f1": 0.6704938333865662,
+      "left_recall": 0.6283422459893048,
+      "right_recall": 0.7150837988826816,
+      "subject_acc": 0.6708333333333334,
+      "cm": [
+        [
+          235,
+          139
+        ],
+        [
+          102,
+          256
+        ]
+      ]
+    },
+    {
+      "mode": 10,
+      "strategy": "full",
+      "scratch": false,
+      "epoch": 18,
+      "loss": 0.5163390399419774,
+      "val_loss": 0.6591625809669495,
+      "acc": 0.6762295081967213,
+      "ba": 0.6775386132106473,
+      "f1": 0.6755701422199781,
+      "left_recall": 0.6176470588235294,
+      "right_recall": 0.7374301675977654,
+      "subject_acc": 0.6755116959064327,
+      "cm": [
+        [
+          231,
+          143
+        ],
+        [
+          94,
+          264
+        ]
+      ]
+    },
+    {
+      "mode": 11,
+      "strategy": "full",
+      "scratch": false,
+      "epoch": 29,
+      "loss": 0.3208756653188962,
+      "val_loss": 0.7651965618133545,
+      "acc": 0.7090163934426229,
+      "ba": 0.7090266782182655,
+      "f1": 0.708950668560751,
+      "left_recall": 0.7085561497326203,
+      "right_recall": 0.7094972067039106,
+      "subject_acc": 0.7070906432748538,
+      "cm": [
+        [
+          265,
+          109
+        ],
+        [
+          104,
+          254
+        ]
+      ]
+    },
+    {
+      "mode": 12,
+      "strategy": "probe",
+      "scratch": false,
+      "epoch": 2,
+      "loss": 0.6795273094846491,
+      "val_loss": 0.6767122149467468,
+      "acc": 0.6038251366120219,
+      "ba": 0.6018432766707495,
+      "f1": 0.5995079690895919,
+      "left_recall": 0.6925133689839572,
+      "right_recall": 0.5111731843575419,
+      "subject_acc": 0.6033625730994152,
+      "cm": [
+        [
+          259,
+          115
+        ],
+        [
+          175,
+          183
+        ]
+      ]
+    },
+    {
+      "mode": 13,
+      "strategy": "partial",
+      "scratch": false,
+      "epoch": 13,
+      "loss": 0.4610362270422149,
+      "val_loss": 0.6134780645370483,
+      "acc": 0.703551912568306,
+      "ba": 0.7044558300719983,
+      "f1": 0.7033520523360157,
+      "left_recall": 0.6631016042780749,
+      "right_recall": 0.7458100558659218,
+      "subject_acc": 0.7027046783625731,
+      "cm": [
+        [
+          248,
+          126
+        ],
+        [
+          91,
+          267
+        ]
+      ]
+    }
+  ],
+  "preprocessing": {
+    "preprocess": {
+      "input_mode": "v2",
+      "sample_rate": 100,
+      "window_samples": 400,
+      "band_hz": [
+        1.0,
+        40.0
+      ],
+      "tmin_sec": 0.0,
+      "tmax_sec": 4.0,
+      "car": true,
+      "demean": true,
+      "filter_method": "butter4_sosfiltfilt",
+      "resample_method": "resample_poly"
+    },
+    "normalization": {
+      "median_uV": 0.0,
+      "iqr_uV": 18.52880620956421
+    },
+    "requested": "auto"
+  },
+  "checkpoint": "/data7/wenyunxiang/TopoScale-EEG/TopoScaleEEG/pretrain/runs/v2_mixed_full/mixed/best_encoder.pt",
+  "encoder_epoch": 96,
+  "device": "cuda:1",
+  "batch_size": 64,
+  "epochs": 50,
+  "seed": 2026,
+  "options": {
+    "pretrained": "/data7/wenyunxiang/TopoScale-EEG/TopoScaleEEG/pretrain/runs/v2_mixed_full/mixed/best_encoder.pt",
+    "data_dir": "/data7/wenyunxiang/TopoScale-EEG/TopoScaleEEG/EEGMMIDB/data",
+    "cache": null,
+    "input_mode": "auto",
+    "out_dir": "data/motor_imagery/runs/mixed_auto_v2_1",
+    "device": "cuda:1",
+    "modes": [
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13
+    ],
+    "strategy": "full",
+    "scratch_control": false,
+    "epochs": 50,
+    "batch_size": 64,
+    "seed": 2026,
+    "mirror_prob": 0.5,
+    "mirror_weight": 0.1,
+    "head_lr": 0.001,
+    "encoder_lr": 1e-05,
+    "scratch_lr": 0.0003,
+    "weight_decay": 0.01,
+    "label_smoothing": 0.0,
+    "patience": 4
+  },
+  "test": {
+    "acc": 0.7359477124183007,
+    "ba": 0.7358616305774278,
+    "f1": 0.7357847294413744,
+    "left_recall": 0.7139107611548556,
+    "right_recall": 0.7578125,
+    "subject_acc": 0.7359477124183007,
+    "cm": [
+      [
+        272,
+        109
+      ],
+      [
+        93,
+        291
+      ]
+    ]
+  }
+}

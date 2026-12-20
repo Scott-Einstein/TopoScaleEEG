@@ -1,0 +1,40 @@
+{
+  "project_root": "/data7/wenyunxiang/TopoScale-EEG/TopoScaleEEG",
+  "data": "/data7/wenyunxiang/TopoScale-EEG/TopoScaleEEG/EEGMMIDB/data",
+  "sleep": "/data7/wenyunxiang/TopoScale-EEG/TopoScaleEEG/Sleep-EDF/data/sleep-cassette",
+  "out": "/data7/wenyunxiang/TopoScale-EEG/TopoScaleEEG/pretrain/runs/v2_mixed_full",
+  "split": "/data7/wenyunxiang/TopoScale-EEG/TopoScaleEEG/split/motor_split.csv",
+  "sleep_split": "/data7/wenyunxiang/TopoScale-EEG/TopoScaleEEG/split/sleep_split.csv",
+  "datasets": [
+    "mixed"
+  ],
+  "coords": null,
+  "no_topology": false,
+  "align_mi": false,
+  "band": [
+    1.0,
+    40.0
+  ],
+  "window_seconds": 4,
+  "car": true,
+  "demean": true,
+  "mask": "mixed",
+  "spec_weight": 0.1,
+  "band_weight": 0.2,
+  "asym_weight": 0.1,
+  "spectral": true,
+  "symmetry": true,
+  "legacy": false,
+  "match_motor_steps": true,
+  "select": "motor",
+  "save_every": 10,
+  "steps": 400,
+  "epochs": 100,
+  "batch": 4,
+  "val_per_subject": 16,
+  "log_every": 50,
+  "seed": 42,
+  "lr": 0.0003,
+  "device": "cuda:1",
+  "check": false
+}

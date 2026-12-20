@@ -1,0 +1,202 @@
+{
+  "winner": 6,
+  "validation": [
+    {
+      "mode": 6,
+      "strategy": "full",
+      "scratch": false,
+      "epoch": 37,
+      "loss": 0.3468901338633041,
+      "val_loss": 0.7110646367073059,
+      "acc": 0.7336065573770492,
+      "ba": 0.7351820870552386,
+      "f1": 0.7327681912895985,
+      "left_recall": 0.6631016042780749,
+      "right_recall": 0.8072625698324022,
+      "subject_acc": 0.7326754385964913,
+      "cm": [
+        [
+          248,
+          126
+        ],
+        [
+          69,
+          289
+        ]
+      ]
+    },
+    {
+      "mode": 8,
+      "strategy": "full",
+      "scratch": false,
+      "epoch": 23,
+      "loss": 0.5020388954564144,
+      "val_loss": 0.696144163608551,
+      "acc": 0.674863387978142,
+      "ba": 0.6741702267499179,
+      "f1": 0.6741604135650534,
+      "left_recall": 0.7058823529411765,
+      "right_recall": 0.6424581005586593,
+      "subject_acc": 0.6738304093567251,
+      "cm": [
+        [
+          264,
+          110
+        ],
+        [
+          128,
+          230
+        ]
+      ]
+    },
+    {
+      "mode": 11,
+      "strategy": "full",
+      "scratch": false,
+      "epoch": 25,
+      "loss": 0.4291736625091374,
+      "val_loss": 0.6246432662010193,
+      "acc": 0.7199453551912568,
+      "ba": 0.7221118513428734,
+      "f1": 0.7179869311016852,
+      "left_recall": 0.6229946524064172,
+      "right_recall": 0.8212290502793296,
+      "subject_acc": 0.719078947368421,
+      "cm": [
+        [
+          233,
+          141
+        ],
+        [
+          64,
+          294
+        ]
+      ]
+    },
+    {
+      "mode": 12,
+      "strategy": "probe",
+      "scratch": false,
+      "epoch": 3,
+      "loss": 0.6516044750548246,
+      "val_loss": 0.6694537997245789,
+      "acc": 0.5942622950819673,
+      "ba": 0.5971454605204195,
+      "f1": 0.5884487605417839,
+      "left_recall": 0.46524064171123,
+      "right_recall": 0.729050279329609,
+      "subject_acc": 0.5948099415204678,
+      "cm": [
+        [
+          174,
+          200
+        ],
+        [
+          97,
+          261
+        ]
+      ]
+    },
+    {
+      "mode": 13,
+      "strategy": "partial",
+      "scratch": false,
+      "epoch": 2,
+      "loss": 0.6005015590734649,
+      "val_loss": 0.5909458994865417,
+      "acc": 0.6775956284153005,
+      "ba": 0.6766647745944492,
+      "f1": 0.6765307268846197,
+      "left_recall": 0.7192513368983957,
+      "right_recall": 0.6340782122905028,
+      "subject_acc": 0.6766081871345029,
+      "cm": [
+        [
+          269,
+          105
+        ],
+        [
+          131,
+          227
+        ]
+      ]
+    }
+  ],
+  "preprocessing": {
+    "preprocess": {
+      "input_mode": "v2",
+      "sample_rate": 100,
+      "window_samples": 400,
+      "band_hz": [
+        1.0,
+        40.0
+      ],
+      "tmin_sec": 0.0,
+      "tmax_sec": 4.0,
+      "car": true,
+      "demean": true,
+      "filter_method": "butter4_sosfiltfilt",
+      "resample_method": "resample_poly"
+    },
+    "normalization": {
+      "median_uV": 0.0,
+      "iqr_uV": 18.52880620956421
+    },
+    "requested": "auto"
+  },
+  "checkpoint": "/data7/wenyunxiang/TopoScale-EEG/TopoScaleEEG/pretrain/runs/v3_full/mixed/best_linear_probe.pt",
+  "encoder_epoch": 20,
+  "training_trials": 3420,
+  "device": "cuda:1",
+  "batch_size": 64,
+  "epochs": 50,
+  "seed": 2026,
+  "options": {
+    "pretrained": "/data7/wenyunxiang/TopoScale-EEG/TopoScaleEEG/pretrain/runs/v3_full/mixed/best_linear_probe.pt",
+    "data_dir": "/data7/wenyunxiang/TopoScale-EEG/TopoScaleEEG/EEGMMIDB/data",
+    "cache": null,
+    "input_mode": "auto",
+    "out_dir": "data/motor_imagery/runs/mixed_auto_v3_linear",
+    "device": "cuda:1",
+    "modes": [
+      6,
+      8,
+      11,
+      12,
+      13
+    ],
+    "strategy": "full",
+    "scratch_control": false,
+    "epochs": 50,
+    "batch_size": 64,
+    "seed": 2026,
+    "mirror_prob": 0.5,
+    "mirror_weight": 0.1,
+    "head_lr": 0.001,
+    "encoder_lr": 1e-05,
+    "scratch_lr": 0.0003,
+    "weight_decay": 0.01,
+    "label_smoothing": 0.0,
+    "patience": 4,
+    "label_fraction": 1.0,
+    "scratch_all": false
+  },
+  "test": {
+    "acc": 0.7764705882352941,
+    "ba": 0.776246719160105,
+    "f1": 0.7756594393158054,
+    "left_recall": 0.7191601049868767,
+    "right_recall": 0.8333333333333334,
+    "subject_acc": 0.776470588235294,
+    "cm": [
+      [
+        274,
+        107
+      ],
+      [
+        64,
+        320
+      ]
+    ]
+  }
+}

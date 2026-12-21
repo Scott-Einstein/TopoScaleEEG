@@ -1,0 +1,3 @@
+cd /data/qia/TopoScaleMI18
+export PATH=/data/qia/miniconda3/envs/cellpose/bin:$PATH PYTHONPATH="$PWD:$PWD/lib" OMP_NUM_THREADS=2 MKL_NUM_THREADS=2 OPENBLAS_NUM_THREADS=2 PYTHONUNBUFFERED=1
+export MPLBACKEND=Agg MPLCONFIGDIR=$PWD/.mpl

@@ -1,0 +1,8 @@
+lib/
+.mpl/
+__pycache__/
+*.pt
+data/*
+!data/*.sha256
+logs/
+runs/
